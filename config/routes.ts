@@ -21,6 +21,16 @@
     icon: 'smile',
     component: './Welcome',
   },
+
+
+  {
+    path: '/exercises',
+    name: 'Ejercicios',
+    icon: 'crown',
+    access: 'canAdmin',
+    component: './workouts/exercises'
+  },
+
   {
     path: '/admin',
     name: 'admin',
