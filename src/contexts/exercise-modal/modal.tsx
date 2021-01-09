@@ -1,43 +1,30 @@
 import React, { useContext, useState } from "react";
 import { Modal, Form, Input, message } from "antd";
 import { ExerciseModalContext } from "../../contexts";
-import * as services from "../../services";
+import { Exercise } from "../../types";
 
 export function ExerciseModal() {
-  const { onCancel, isOpen, closeModal } = useContext(ExerciseModalContext);
-
-  const [state, setState] = useState<{ loading: boolean }>({
-    loading: false
-  });
+  const {
+    onCancel,
+    isOpen,
+    onSave,
+    loading
+  } = useContext(ExerciseModalContext);
 
   const [form] = Form.useForm();
 
-  const onSave = async () => {
+  const handleOnOk = async () => {
     await form.validateFields();
-    const dismissLoading = message.loading("Guardando...");
-    
-    try {
-      setState({ loading: true });
-
-      await services.exercises.create();
-      closeModal && closeModal();
-  
-      setState({ loading: false });
-      message.success("Ejercicio guardado");
-    } catch (e) {
-      console.error(e);
-      message.error("Ocurrió un error");
-    } finally {
-      dismissLoading();
-    }
+    const values = form.getFieldsValue();
+    onSave && await onSave(values as Exercise);
   };
 
   return (
     <Modal
+      okButtonProps={{ loading }}
       okText={"Guardar"}
       cancelText={"Cancelar"}
-      confirmLoading={state.loading}
-      onOk={onSave}
+      onOk={handleOnOk}
       onCancel={onCancel}
       visible={isOpen}>
       <Form form={form} layout="vertical">
