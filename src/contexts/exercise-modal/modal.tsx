@@ -23,6 +23,7 @@ export function ExerciseModal() {
   const handleOnOk = async () => {
     await form.validateFields();
     const values = form.getFieldsValue();
+    data && Object.assign(values, data);
     onSave && await onSave(values as Exercise);
   };
 
@@ -35,7 +36,10 @@ export function ExerciseModal() {
       onCancel={onCancel}
       visible={isOpen}>
       <Form form={form} layout="vertical">
-        <Form.Item name="name" label="Nombre">
+        <Form.Item
+          rules={[{ required: true }]}
+          name="name"
+          label="Nombre">
           <Input placeholder="Nombre del ejercicio" />
         </Form.Item>
         <Form.Item name="videoUrl" label="URL del video">

@@ -19,8 +19,11 @@ export function ExerciseModalProvider({ children }: any) {
 
   const openModal = async (exercise?: Partial<Exercise>) => {
     updateState({ fetching: true });
-    
-    const exerciseData = await services.exercises.getById(exercise?.id || "");
+
+    let exerciseData = undefined;
+
+    if (exercise)
+      exerciseData = await services.exercises.getById(exercise?.id || "");
 
     updateState({
       isOpen: true,
@@ -30,7 +33,12 @@ export function ExerciseModalProvider({ children }: any) {
   };
 
   const closeModal = () => {
-    updateState({ isOpen: false });
+    updateState({
+      isOpen: false,
+      data: undefined,
+      fetching: false,
+      loading: false
+    });
   };
 
   const onCancel = () => {

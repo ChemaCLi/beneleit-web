@@ -9,7 +9,7 @@ export function Extras() {
     <div>
       <Button
         type="primary"
-        onClick={openModal}>
+        onClick={() => openModal && openModal()}>
         Nuevo
       </Button>
     </div>
