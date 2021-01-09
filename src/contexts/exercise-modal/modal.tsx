@@ -46,6 +46,7 @@ export function ExerciseModal() {
 
   return (
     <Modal
+      title={data ? "Editar ejercicio" : "Agregar ejercicio"}
       okButtonProps={{ loading }}
       okText={"Guardar"}
       cancelText={"Cancelar"}

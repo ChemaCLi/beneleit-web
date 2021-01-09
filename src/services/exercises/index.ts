@@ -1,16 +1,10 @@
 import { Exercise } from "@/types";
 import { firestore } from "@/services";
-
-const purgeValues = (values: any = {}) => {
-  Object.keys(values).forEach(key => {
-    if (values[key] === undefined) {
-      delete values[key];
-    }
-  })
-  return values;
-};
+import { purgeValues } from "@/utils";
 
 export async function upsert(exercise: Partial<Exercise>) {
+  exercise = purgeValues(exercise);
+
   if (exercise.id) {
     await firestore.collection("exercises").doc(exercise.id).update(exercise);
   } else {
@@ -18,8 +12,18 @@ export async function upsert(exercise: Partial<Exercise>) {
   }
 }
 
-export async function getAll() {
-  const exercisesDocs = await firestore.collection("exercises").get();
+export async function getAll(filterString?: string) {
+  let exercisesDocs;
+
+  if (filterString)
+    exercisesDocs = await firestore
+      .collection("exercises")
+      .where("name", ">=", filterString)
+      .where("name", "<", `${filterString}z`)
+      .get();
+  else 
+    exercisesDocs = await firestore.collection("exercises").get();
+
   const exercises = exercisesDocs.docs.map(exerciseDoc => {
     const exercise = exerciseDoc.data();
     Object.assign(exercise, { id: exerciseDoc?.id });

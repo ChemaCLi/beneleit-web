@@ -1,17 +1,24 @@
 import React, { useContext } from "react";
-import { Button } from "antd";
-import { ExerciseModalContext } from "../../../../contexts";
+import { Button, Space } from "antd";
+import { ExerciseModalContext } from "@/contexts";
+import { Searchbar } from "@/components";
+import { debounce } from "lodash";
 
-export function Extras() {
+export function Extras({ onFilter }: { onFilter?: any }) {
   const { openModal } = useContext(ExerciseModalContext);
 
+  const handleOnSearch = debounce((value: any) => {
+    onFilter && onFilter(value);
+  }, 500);
+
   return (
-    <div>
+    <Space>
       <Button
         type="primary"
         onClick={() => openModal && openModal()}>
         Nuevo
       </Button>
-    </div>
+      <Searchbar onChange={(e: any) => handleOnSearch(e.target.value)} />
+    </Space>
   );
 }

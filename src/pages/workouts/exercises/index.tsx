@@ -24,10 +24,10 @@ const TableList: React.FC = () => {
     getExercises();
   }, []);
 
-  const getExercises = async () => {
+  const getExercises = async (filterString?: string) => {
     updateState({ loading: true });
 
-    const exercises = await services.exercises.getAll();
+    const exercises = await services.exercises.getAll(filterString);
 
     updateState({
       exercises,
@@ -35,12 +35,16 @@ const TableList: React.FC = () => {
     })
   };
 
+  const onFilter = (filterString?: string) => {
+    getExercises(filterString);
+  };
+
   return (
     <ExerciseModalProvider onRefetch={getExercises}>
       <ExerciseModalContext.Consumer>
         {({ openModal }) => (
           <PageContainer>
-            <Section extra={<Extras />}>
+            <Section extra={<Extras onFilter={onFilter} />}>
               <Table
                 dataSource={state.exercises}
                 loading={state.loading}>
