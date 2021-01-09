@@ -1,11 +1,14 @@
 import { createContext } from "react";
+import { Exercise } from "../../types";
 
 export const ExerciseModalContext = createContext
-  <ExerciseModalContextValue>({});
+  <ExerciseModalContextValue>({ });
 
 interface ExerciseModalContextValue {
+  loading?: boolean;
   openModal?: () => any;
   isOpen?: boolean;
   onCancel?: () => any;
   closeModal?: () => any;
+  onSave?: (exercise: Partial<Exercise>) => Promise<any>
 }
