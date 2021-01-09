@@ -11,10 +11,6 @@ const purgeValues = (values: any = {}) => {
 };
 
 export async function upsert(exercise: Partial<Exercise>) {
-  console.log({ exercise });
-  console.log({
-    values: purgeValues(exercise)
-  });
   if (exercise.id) {
     await firestore.collection("exercises").doc(exercise.id).update(exercise);
   } else {
