@@ -8,12 +8,7 @@ export function ExerciseModalProvider({ children }: any) {
     isOpen: false
   });
 
-  const updateState = (values: any) => {
-    setState(prevState => ({
-      ...prevState,
-      ...values
-    }));
-  };
+  const { updateState } = useUpdateState(setState);
 
   const openModal = () => {
     updateState({ isOpen: true });
