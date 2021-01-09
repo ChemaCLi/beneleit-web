@@ -3,6 +3,8 @@ import { Modal, Form, Input, Select } from "antd";
 import { ExerciseModalContext } from "@/contexts";
 import { Exercise } from "@/types";
 import { routineTypes } from "@/utils/select-options";
+import ReactPlayer from "react-player";
+import { Visibility } from "@/components/visibility";
 
 export function ExerciseModal() {
   const {
@@ -60,6 +62,16 @@ export function ExerciseModal() {
         <Form.Item name="videoUrl" label="URL del video">
           <Input placeholder="URL del video" />
         </Form.Item>
+        <Visibility visible={!!data?.videoUrl}>
+          <Form.Item>
+            <ReactPlayer
+              controls
+              width="400px"
+              height="200px"
+              style={{ margin: "auto" }}
+              url={data?.videoUrl} />
+          </Form.Item>
+        </Visibility>
         <Form.Item name="thumbnailUrl" label="URL del thumbnail">
           <Input placeholder="URL del thumbnail" />
         </Form.Item>
