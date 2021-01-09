@@ -1,5 +1,5 @@
-import React, { useContext, useState } from "react";
-import { Modal, Form, Input, message } from "antd";
+import React, { useContext } from "react";
+import { Modal, Form, Input } from "antd";
 import { ExerciseModalContext } from "../../contexts";
 import { Exercise } from "../../types";
 
@@ -28,16 +28,16 @@ export function ExerciseModal() {
       onCancel={onCancel}
       visible={isOpen}>
       <Form form={form} layout="vertical">
-        <Form.Item label="Nombre">
+        <Form.Item name="name" label="Nombre">
           <Input placeholder="Nombre del ejercicio" />
         </Form.Item>
-        <Form.Item label="URL del video">
+        <Form.Item name="videoUrl" label="URL del video">
           <Input placeholder="URL del video" />
         </Form.Item>
-        <Form.Item label="URL del thumbnail">
+        <Form.Item name="thumbnailUrl" label="URL del thumbnail">
           <Input placeholder="URL del thumbnail" />
         </Form.Item>
-        <Form.Item label="Descripción">
+        <Form.Item name="description" label="Descripción">
           <Input.TextArea placeholder="Descripción" />
         </Form.Item>
       </Form>
