@@ -5,6 +5,8 @@ export const ExerciseModalContext = createContext
   <ExerciseModalContextValue>({ });
 interface ExerciseModalContextValue {
   loading?: boolean;
+  fetching?: boolean;
+  data?: Partial<Exercise>;
   openModal?: (exercise?: Partial<Exercise>) => any;
   isOpen?: boolean;
   onCancel?: () => any;

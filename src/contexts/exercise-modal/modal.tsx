@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import { Modal, Form, Input } from "antd";
 import { ExerciseModalContext } from "../../contexts";
 import { Exercise } from "../../types";
@@ -8,10 +8,17 @@ export function ExerciseModal() {
     onCancel,
     isOpen,
     onSave,
-    loading
+    loading,
+    data
   } = useContext(ExerciseModalContext);
 
   const [form] = Form.useForm();
+
+  useEffect(() => {
+    if (data) {
+      form.setFieldsValue(data);
+    }
+  }, [data]);
 
   const handleOnOk = async () => {
     await form.validateFields();

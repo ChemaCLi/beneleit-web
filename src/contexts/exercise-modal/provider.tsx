@@ -10,13 +10,23 @@ import { useUpdateState } from "@/hooks";
 export function ExerciseModalProvider({ children }: any) {
   const [state, setState] = useState<ExerciseModalProviderState>({
     isOpen: false,
-    loading: false
+    loading: false,
+    fetching: false,
+    data: undefined
   });
 
   const { updateState } = useUpdateState(setState);
 
-  const openModal = () => {
-    updateState({ isOpen: true });
+  const openModal = async (exercise?: Partial<Exercise>) => {
+    updateState({ fetching: true });
+    
+    const exerciseData = await services.exercises.getById(exercise?.id || "");
+
+    updateState({
+      isOpen: true,
+      fetching: false,
+      data: exerciseData
+    });
   };
 
   const closeModal = () => {
@@ -54,7 +64,9 @@ export function ExerciseModalProvider({ children }: any) {
         onCancel,
         closeModal,
         onSave,
-        loading: state.loading
+        loading: state.loading,
+        fetching: state.fetching,
+        data: state.data
       }}>
       <ExerciseModal />
       {children}
