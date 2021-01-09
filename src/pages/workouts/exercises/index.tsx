@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Space, Table } from 'antd'
+import { Space, Table, Tag } from 'antd'
 import { PageContainer } from '@ant-design/pro-layout'
 import { Extras } from "./components"
 import { Section } from "@/components"
@@ -7,6 +7,7 @@ import { ExerciseModalContext, ExerciseModalProvider } from "@/contexts";
 import * as services from "@/services";
 import { Exercise } from '@/types'
 import { useUpdateState } from '@/hooks'
+import { getReadableValue, routineTypes } from '@/utils'
 
 const TableList: React.FC = () => {
   const [state, setState] = useState<{
@@ -48,7 +49,13 @@ const TableList: React.FC = () => {
                   title="Nombre" />
                 <Table.Column
                   dataIndex="type"
-                  title="Tipo" />
+                  title="Tipo"
+                  render={(value) =>
+                    <Tag
+                      color={routineTypes.find(type => type === value)?.color}>
+                      {getReadableValue(routineTypes, value)}
+                    </Tag>
+                } />
                 <Table.Column
                   dataIndex="description"
                   title="Descripción" />

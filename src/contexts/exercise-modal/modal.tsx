@@ -1,8 +1,8 @@
 import React, { useContext, useEffect } from "react";
-import { Modal, Form, Input } from "antd";
-import _ from "lodash";
-import { ExerciseModalContext } from "../../contexts";
-import { Exercise } from "../../types";
+import { Modal, Form, Input, Select } from "antd";
+import { ExerciseModalContext } from "@/contexts";
+import { Exercise } from "@/types";
+import { routineTypes } from "@/utils/select-options";
 
 export function ExerciseModal() {
   const {
@@ -62,6 +62,9 @@ export function ExerciseModal() {
         </Form.Item>
         <Form.Item name="thumbnailUrl" label="URL del thumbnail">
           <Input placeholder="URL del thumbnail" />
+        </Form.Item>
+        <Form.Item name="type" label="Tipo">
+          <Select options={routineTypes} />
         </Form.Item>
         <Form.Item name="description" label="Descripción">
           <Input.TextArea placeholder="Descripción" />
