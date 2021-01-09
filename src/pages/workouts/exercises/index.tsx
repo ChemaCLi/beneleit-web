@@ -35,7 +35,7 @@ const TableList: React.FC = () => {
   };
 
   return (
-    <ExerciseModalProvider>
+    <ExerciseModalProvider onRefetch={getExercises}>
       <ExerciseModalContext.Consumer>
         {({ openModal }) => (
           <PageContainer>

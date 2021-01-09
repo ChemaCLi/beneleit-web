@@ -1,5 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import { Modal, Form, Input } from "antd";
+import _ from "lodash";
 import { ExerciseModalContext } from "../../contexts";
 import { Exercise } from "../../types";
 
@@ -21,11 +22,25 @@ export function ExerciseModal() {
   }, [data]);
 
   const handleOnOk = async () => {
-    await form.validateFields();
-    const values = form.getFieldsValue();
-    data && Object.assign(values, data);
-    onSave && await onSave(values as Exercise);
+    try {
+      await form.validateFields();
+      let values = form.getFieldsValue();
+  
+      if (data)
+        values = Object.assign(data, values);
+  
+      onSave && await onSave(values as Exercise);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      form.resetFields();
+    }
   };
+
+  const handleOnCancel = () => {
+    form.resetFields();
+    onCancel && onCancel();
+  }
 
   return (
     <Modal
@@ -33,7 +48,7 @@ export function ExerciseModal() {
       okText={"Guardar"}
       cancelText={"Cancelar"}
       onOk={handleOnOk}
-      onCancel={onCancel}
+      onCancel={handleOnCancel}
       visible={isOpen}>
       <Form form={form} layout="vertical">
         <Form.Item

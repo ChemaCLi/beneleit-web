@@ -7,7 +7,7 @@ import * as services from "@/services";
 import { Exercise } from "@/types";
 import { useUpdateState } from "@/hooks";
 
-export function ExerciseModalProvider({ children }: any) {
+export function ExerciseModalProvider({ children, onRefetch }: any) {
   const [state, setState] = useState<ExerciseModalProviderState>({
     isOpen: false,
     loading: false,
@@ -56,6 +56,8 @@ export function ExerciseModalProvider({ children }: any) {
   
       updateState({ loading: false });
       message.success("Ejercicio guardado");
+
+      onRefetch();
     } catch (e) {
       console.error(e);
       message.error("Ocurrió un error");
