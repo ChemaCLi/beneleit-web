@@ -4,7 +4,7 @@ import { Plan } from "./Plan";
 
 export type SubscriptionType = "BASIC" | "PREMIUM" | "PLUS" | "TEST";
 
-export type GenderType = "MALE" | "FEMALE";
+export type GenderType = "MALE" | "FEMALE" | "OTHER";
 
 export type ExerciseHabitsType =
   | "NEVER"

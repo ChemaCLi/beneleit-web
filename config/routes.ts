@@ -30,6 +30,13 @@
     access: 'canAdmin',
     component: './workouts/exercises'
   },
+  {
+    path: '/plans',
+    name: 'Planes',
+    icon: 'crown',
+    access: 'canAdmin',
+    component: './workouts/plans'
+  },
 
   {
     path: '/admin',

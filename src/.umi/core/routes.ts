@@ -148,6 +148,14 @@ export function getRoutes() {
         "exact": true
       },
       {
+        "path": "/plans",
+        "name": "Planes",
+        "icon": "crown",
+        "access": "canAdmin",
+        "component": dynamic({ loader: () => import(/* webpackChunkName: 'p__workouts__plans' */'/Users/chema/development/beneleit-web/src/pages/workouts/plans'), loading: LoadingComponent}),
+        "exact": true
+      },
+      {
         "path": "/admin",
         "name": "admin",
         "icon": "crown",
