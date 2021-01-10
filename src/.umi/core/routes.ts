@@ -156,6 +156,18 @@ export function getRoutes() {
         "exact": true
       },
       {
+        "path": "/plans/new",
+        "access": "canAdmin",
+        "component": dynamic({ loader: () => import(/* webpackChunkName: 'p__workouts__plan-details' */'/Users/chema/development/beneleit-web/src/pages/workouts/plan-details'), loading: LoadingComponent}),
+        "exact": true
+      },
+      {
+        "path": "/plans/:id",
+        "access": "canAdmin",
+        "component": dynamic({ loader: () => import(/* webpackChunkName: 'p__workouts__plan-details' */'/Users/chema/development/beneleit-web/src/pages/workouts/plan-details'), loading: LoadingComponent}),
+        "exact": true
+      },
+      {
         "path": "/admin",
         "name": "admin",
         "icon": "crown",

@@ -37,6 +37,17 @@
     access: 'canAdmin',
     component: './workouts/plans'
   },
+  {
+    path: '/plans/new',
+    access: 'canAdmin',
+    component: './workouts/plan-details',
+    exact: true
+  },
+  {
+    path: '/plans/:id',
+    access: 'canAdmin',
+    component: './workouts/plan-details'
+  },
 
   {
     path: '/admin',
