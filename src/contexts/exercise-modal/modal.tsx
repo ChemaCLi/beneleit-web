@@ -5,6 +5,7 @@ import { Exercise } from "@/types";
 import { routineTypes } from "@/utils/select-options";
 import ReactPlayer from "react-player";
 import { Visibility } from "@/components/visibility";
+import { genders } from "@/utils/select-options";
 
 export function ExerciseModal() {
   const {
@@ -78,6 +79,9 @@ export function ExerciseModal() {
         </Form.Item>
         <Form.Item name="type" label="Tipo">
           <Select options={routineTypes} />
+        </Form.Item>
+        <Form.Item name="gender" label="Género objetivo">
+          <Select options={genders} />
         </Form.Item>
         <Form.Item name="description" label="Descripción">
           <Input.TextArea placeholder="Descripción" />

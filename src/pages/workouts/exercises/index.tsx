@@ -7,7 +7,7 @@ import { ExerciseModalContext, ExerciseModalProvider } from "@/contexts";
 import * as services from "@/services";
 import { Exercise } from '@/types'
 import { useUpdateState } from '@/hooks'
-import { getReadableValue, routineTypes } from '@/utils'
+import { genders, getReadableValue, routineTypes } from '@/utils'
 
 const TableList: React.FC = () => {
   const [state, setState] = useState<{
@@ -56,8 +56,17 @@ const TableList: React.FC = () => {
                   title="Tipo"
                   render={(value) =>
                     <Tag
-                      color={routineTypes.find(type => type === value)?.color}>
+                      color={routineTypes.find(type => type.value === value)?.color}>
                       {getReadableValue(routineTypes, value)}
+                    </Tag>
+                } />
+                <Table.Column
+                  dataIndex="gender"
+                  title="Género objetivo"
+                  render={(gender) =>
+                    <Tag
+                      color={genders.find(type => type.value === gender)?.color}>
+                      {getReadableValue(genders, gender)}
                     </Tag>
                 } />
                 <Table.Column
