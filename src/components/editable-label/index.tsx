@@ -22,7 +22,7 @@ export function EditableLabel({ defaultValue, onChange, level = 1 }: any) {
 
   if (!state.editable) {
     return (
-      <div onClick={toggleEditable} style={{ width: "100%", margin: "0px", padding: "0px" }}>
+      <div onClick={toggleEditable} style={{ margin: "0px", padding: "0px" }}>
         <Typography.Title level={level}>
           {defaultValue}
         </Typography.Title>
