@@ -1,9 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Modal, Form, Divider } from "antd";
+import { Modal, Form, Divider, message } from "antd";
 import { Exercise } from "@/types";
 import { ExercisesSetModalContext } from "./context";
 import { ExerciseField } from "./exercise-field";
-import { ExerciseModalContext, ExerciseModalProvider } from "../exercise-modal";
+import { ExerciseModalProvider } from "../exercise-modal";
 import { useUpdateState } from "@/hooks";
 import * as services from "@/services";
 
@@ -70,41 +70,39 @@ export function ExerciseModal() {
     onCancel && onCancel();
   }
 
-  const fetchExercises = () => {
-    alert("Refetching...")
+  const onRefetch = () => {
+    const dismissLoader = message
+      .loading("Actualizando lista de ejercicios...");
+    getExercises();
+
+    dismissLoader();
   };
 
   return (
-    <ExerciseModalProvider onRefetch={fetchExercises}>
-      <ExerciseModalContext.Consumer>
-        {({ }) => {
-          return (
-            <Modal
-              width={1000}
-              title={"Set de ejercicios"}
-              okButtonProps={{ loading }}
-              okText={"Guardar"}
-              cancelText={"Cancelar"}
-              onOk={handleOnOk}
-              onCancel={handleOnCancel}
-              visible={isOpen}>
-              <Form
-                name="the-parent-form"
-                form={form}
-                layout="vertical">
-                <Divider orientation="left">Hombre</Divider>
-                  <ExerciseField type="GYM" exercises={state.exercises} />
-                  <ExerciseField type="FUNCTIONAL" exercises={state.exercises} />
-                  <ExerciseField type="HOME" exercises={state.exercises} />
-                <Divider orientation="left">Mujer</Divider>
-                  <ExerciseField type="GYM" exercises={state.exercises} />
-                  <ExerciseField type="FUNCTIONAL" exercises={state.exercises} />
-                  <ExerciseField type="HOME" exercises={state.exercises} />
-              </Form>
-            </Modal>
-          );
-      }}
-      </ExerciseModalContext.Consumer>
+    <ExerciseModalProvider onRefetch={onRefetch}>
+      <Modal
+        width={1000}
+        title={"Set de ejercicios"}
+        okButtonProps={{ loading }}
+        okText={"Guardar"}
+        cancelText={"Cancelar"}
+        onOk={handleOnOk}
+        onCancel={handleOnCancel}
+        visible={isOpen}>
+        <Form
+          name="the-parent-form"
+          form={form}
+          layout="vertical">
+          <Divider orientation="left">Hombre</Divider>
+            <ExerciseField type="GYM" exercises={state.exercises} />
+            <ExerciseField type="FUNCTIONAL" exercises={state.exercises} />
+            <ExerciseField type="HOME" exercises={state.exercises} />
+          <Divider orientation="left">Mujer</Divider>
+            <ExerciseField type="GYM" exercises={state.exercises} />
+            <ExerciseField type="FUNCTIONAL" exercises={state.exercises} />
+            <ExerciseField type="HOME" exercises={state.exercises} />
+        </Form>
+      </Modal>
     </ExerciseModalProvider>
   );
 }
