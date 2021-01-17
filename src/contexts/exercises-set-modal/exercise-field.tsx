@@ -42,13 +42,15 @@ export function ExerciseField({ type, exercises = [], onChange, value }: {
               dropdownRender={menu => (
                 <>
                   {menu}
-                  <Button
-                    onClick={() => openModal && openModal()}
-                    style={{ marginTop: "20px" }}
-                    icon={<PlusOutlined />}
-                    type="primary">
-                    Agregar nuevo ejercicio
-                  </Button>
+                  <div style={{ width: "100%", textAlign: "center" }}>
+                    <Button
+                      onClick={() => openModal && openModal()}
+                      style={{ margin: "5px", marginTop: "20px", width: "90%" }}
+                      icon={<PlusOutlined />}
+                      type="primary">
+                      Agregar nuevo ejercicio
+                    </Button>
+                  </div>
                 </>
               )} />
           </Form.Item>
