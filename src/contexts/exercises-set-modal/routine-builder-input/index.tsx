@@ -30,7 +30,7 @@ export function RoutineBuilderInput({
       <List
         locale={{ emptyText: "Esta rutina no tiene elementos" }}
         dataSource={state.routineItems}
-        renderItem={() => <RoutineItem /> } />
+        renderItem={() => <RoutineItem type="REST" /> } />
       <Space style={{ justifyContent: "flex-end", width: "100%" }}>
         <Button
           onClick={() => onAddItem("WARMUP")}

@@ -1,14 +1,12 @@
 import React, { useContext, useCallback } from "react";
-import { Exercise, ExerciseItem, RoutineType } from "@/types";
+import { Exercise, ExerciseItem } from "@/types";
 import { Button, Col, Form, Row, Select } from "antd";
-import { getReadableValue, routineTypes } from "@/utils";
 import { PlusOutlined } from '@ant-design/icons';
 import { ExerciseModalContext } from "@/contexts";
 
-export function ExerciseField({ type, exercises = [], onChange, value }: {
+export function ExerciseField({ exercises = [], onChange, value }: {
   onChange?: any,
   value?: ExerciseItem,
-  type: RoutineType,
   exercises: Exercise[]
 }) {
   const { openModal } = useContext(ExerciseModalContext);
@@ -27,12 +25,12 @@ export function ExerciseField({ type, exercises = [], onChange, value }: {
 
   return (
     <Form name="another-form" form={form}>
-      <Row gutter={16} align="middle">
-        <Col span={3}>
-          {getReadableValue(routineTypes, type)}
-        </Col>
-        <Col span={10}>
-          <Form.Item name="exercise" rules={[{ required: true }]}>
+      <Row gutter={16} align="middle" style={{ width: "100%" }}>
+        <Col span={12}>
+          <Form.Item
+            style={{ margin: "0px" }}
+            name="exercise"
+            rules={[{ required: true }]}>
             <Select
               showSearch
               allowClear
@@ -56,15 +54,21 @@ export function ExerciseField({ type, exercises = [], onChange, value }: {
           </Form.Item>
         </Col>
         <Col span={6}>
-          <Form.Item name="repetitionsType" rules={[{ required: true }]}>
+          <Form.Item
+            style={{ margin: "0px" }}
+            name="repetitionsType"
+            rules={[{ required: true }]}>
             <Select
               allowClear
               options={[]}
               placeholder="Tipo de repeticiones" />
           </Form.Item>
         </Col>
-        <Col span={5}>
-          <Form.Item name="quantity" rules={[{ required: true }]}>
+        <Col span={6}>
+          <Form.Item
+            style={{ margin: "0px" }}
+            name="quantity"
+            rules={[{ required: true }]}>
             <Select allowClear options={[]} placeholder="Cantidad" />
           </Form.Item>
         </Col>

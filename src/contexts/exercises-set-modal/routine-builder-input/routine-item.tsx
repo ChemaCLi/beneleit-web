@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, List, Space } from "antd";
+import { Button, List, Space, Row, Col } from "antd";
 import { ExerciseField } from "./exercise-field";
 import Avatar from "antd/lib/avatar/avatar";
 import {
@@ -7,23 +7,37 @@ import {
   DownOutlined,
   UpOutlined
 } from "@ant-design/icons";
+import { BlockType } from "@/types";
 
-export function RoutineItem() {
+export function RoutineItem(
+  { type }: {
+    type: BlockType
+  }) {
   const typeColors = {
-    GYM: "#000",
-    FUNCTIONAL: "#d00",
-    HOME: "#0d0"
+    WARMUP: "#d00",
+    WORKOUT: "#00a2ae",
+    REST: "#87d068"
   }
 
   return (
     <List.Item>
-      <Space direction="horizontal">
-        <Avatar size="large"></Avatar>
-        <ExerciseField type="FUNCTIONAL" exercises={[]} />
-        <Button type="dashed" icon={<DeleteOutlined />}></Button>
-        <Button type="dashed" icon={<UpOutlined />}></Button>
-        <Button type="dashed" icon={<DownOutlined />}></Button>
-      </Space>
+      <Row gutter={16} align="middle" style={{ width: "100%" }}>
+        <Col span={2}>
+          <Avatar
+            style={{ backgroundColor: typeColors[type] }}
+            size="large">E</Avatar>
+        </Col>
+        <Col span={18}>
+          <div>
+            <ExerciseField exercises={[]} />
+          </div>
+        </Col>
+        <Col span={4}>
+          <Button type="dashed" icon={<DeleteOutlined />}></Button>
+          <Button type="dashed" icon={<UpOutlined />}></Button>
+          <Button type="dashed" icon={<DownOutlined />}></Button>
+        </Col>
+      </Row>
     </List.Item>
   );
 }
