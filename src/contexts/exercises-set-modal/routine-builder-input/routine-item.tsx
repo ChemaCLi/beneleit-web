@@ -14,6 +14,13 @@ export function RoutineItem(
     type: BlockType
     exercises: Exercise[]
   }) {
+
+  const initials = {
+    WARMUP: "C",
+    WORKOUT: "E",
+    REST: "D"
+  };
+
   const typeColors = {
     WARMUP: "#d00",
     WORKOUT: "#00a2ae",
@@ -26,12 +33,12 @@ export function RoutineItem(
         <Col span={2}>
           <Avatar
             style={{ backgroundColor: typeColors[type] }}
-            size="large">E</Avatar>
+            size="large">
+            {initials[type]}
+          </Avatar>
         </Col>
         <Col span={18}>
-          <div>
-            <ExerciseField exercises={exercises} />
-          </div>
+          <ExerciseField type={type} exercises={exercises} />
         </Col>
         <Col span={4}>
           <Button type="dashed" icon={<DeleteOutlined />}></Button>
