@@ -2,12 +2,13 @@ import React, { useState } from "react";
 import { Button, Space, List } from "antd";
 import { PlusCircleOutlined } from "@ant-design/icons";
 import { RoutineItem } from "./routine-item";
-import { BlockType, ExerciseItem } from "@/types";
+import { BlockType, Exercise, ExerciseItem } from "@/types";
 
 export function RoutineBuilderInput({
   onChange,
-  value
-}: {  onChange?: any, value?: any }) {
+  value,
+  exercises
+}: {  onChange?: any, value?: any, exercises: Exercise[] }) {
   const [state, setState] = useState<{
     routineItems: ExerciseItem[]
   }>({
@@ -30,7 +31,7 @@ export function RoutineBuilderInput({
       <List
         locale={{ emptyText: "Esta rutina no tiene elementos" }}
         dataSource={state.routineItems}
-        renderItem={() => <RoutineItem type="REST" /> } />
+        renderItem={() => <RoutineItem type="REST" exercises={exercises} /> } />
       <Space style={{ justifyContent: "flex-end", width: "100%" }}>
         <Button
           onClick={() => onAddItem("WARMUP")}

@@ -96,7 +96,7 @@ export function ExerciseModal() {
                 form={form}
                 layout="vertical">
                 <Form.Item>
-                  <RoutineBuilderInput />
+                  <RoutineBuilderInput exercises={state.exercises} />
                 </Form.Item>
               </Form>
             </Tabs.TabPane>
@@ -106,7 +106,7 @@ export function ExerciseModal() {
                 form={form}
                 layout="vertical">
                 <Form.Item>
-                  <RoutineBuilderInput />
+                  <RoutineBuilderInput exercises={state.exercises} />
                 </Form.Item>
               </Form>
             </Tabs.TabPane>
@@ -116,7 +116,7 @@ export function ExerciseModal() {
                 form={form}
                 layout="vertical">
                 <Form.Item>
-                  <RoutineBuilderInput />
+                  <RoutineBuilderInput exercises={state.exercises} />
                 </Form.Item>
               </Form>
             </Tabs.TabPane>

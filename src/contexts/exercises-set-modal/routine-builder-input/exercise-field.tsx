@@ -1,8 +1,9 @@
 import React, { useContext, useCallback } from "react";
 import { Exercise, ExerciseItem } from "@/types";
-import { Button, Col, Form, Row, Select } from "antd";
+import { Button, Col, Form, Input, Row, Select } from "antd";
 import { PlusOutlined } from '@ant-design/icons';
 import { ExerciseModalContext } from "@/contexts";
+import { unitTypes } from "@/utils/select-options";
 
 export function ExerciseField({ exercises = [], onChange, value }: {
   onChange?: any,
@@ -11,7 +12,6 @@ export function ExerciseField({ exercises = [], onChange, value }: {
 }) {
   const { openModal } = useContext(ExerciseModalContext);
   const [form] = Form.useForm();
-  console.log({ value, exercises });
 
   const exerciseOptions = exercises.map(
     useCallback(exercise => ({
@@ -19,9 +19,6 @@ export function ExerciseField({ exercises = [], onChange, value }: {
       value: exercise?.id
     } as { label: string, value: string }),
   [exercises]));
-
-  console.log({ exerciseOptions })
-
 
   return (
     <Form name="another-form" form={form}>
@@ -60,7 +57,7 @@ export function ExerciseField({ exercises = [], onChange, value }: {
             rules={[{ required: true }]}>
             <Select
               allowClear
-              options={[]}
+              options={unitTypes}
               placeholder="Tipo de repeticiones" />
           </Form.Item>
         </Col>
@@ -69,7 +66,7 @@ export function ExerciseField({ exercises = [], onChange, value }: {
             style={{ margin: "0px" }}
             name="quantity"
             rules={[{ required: true }]}>
-            <Select allowClear options={[]} placeholder="Cantidad" />
+            <Input type="number" placeholder="Cantidad" />
           </Form.Item>
         </Col>
       </Row>

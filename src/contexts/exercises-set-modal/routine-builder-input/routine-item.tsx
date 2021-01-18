@@ -7,11 +7,12 @@ import {
   DownOutlined,
   UpOutlined
 } from "@ant-design/icons";
-import { BlockType } from "@/types";
+import { BlockType, Exercise } from "@/types";
 
 export function RoutineItem(
-  { type }: {
+  { type, exercises }: {
     type: BlockType
+    exercises: Exercise[]
   }) {
   const typeColors = {
     WARMUP: "#d00",
@@ -29,7 +30,7 @@ export function RoutineItem(
         </Col>
         <Col span={18}>
           <div>
-            <ExerciseField exercises={[]} />
+            <ExerciseField exercises={exercises} />
           </div>
         </Col>
         <Col span={4}>
