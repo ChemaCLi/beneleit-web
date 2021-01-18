@@ -1,11 +1,9 @@
-import React, { useContext } from "react";
+import React from "react";
 import { Button, Space, Select } from "antd";
-import { ExerciseModalContext } from "@/contexts";
 import { Searchbar } from "@/components";
 import { debounce } from "lodash";
 
 export function Extras({ onFilter }: { onFilter?: any }) {
-  const { openModal } = useContext(ExerciseModalContext);
 
   const handleOnSearch = debounce((value: any) => {
     onFilter && onFilter(value);
@@ -15,7 +13,7 @@ export function Extras({ onFilter }: { onFilter?: any }) {
     <Space style={{ overflow: "auto" }}>
       <Button
         type="primary"
-        onClick={() => openModal && openModal()}>
+        onClick={() => window.location.href = "/plans/new"}>
         Nuevo
       </Button>
       <Select placeholder="Nivel" style={{ width: "150px" }} />
