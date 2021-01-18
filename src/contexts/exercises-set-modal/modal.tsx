@@ -1,11 +1,11 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Modal, Form, Divider, message } from "antd";
+import { Modal, Form, message, Tabs} from "antd";
 import { Exercise } from "@/types";
 import { ExercisesSetModalContext } from "./context";
-import { ExerciseField } from "./exercise-field";
 import { ExerciseModalProvider } from "../exercise-modal";
 import { useUpdateState } from "@/hooks";
 import * as services from "@/services";
+import  { RoutineBuilderInput } from "./routine-builder-input";
 
 export function ExerciseModal() {
   const {
@@ -89,19 +89,38 @@ export function ExerciseModal() {
         onOk={handleOnOk}
         onCancel={handleOnCancel}
         visible={isOpen}>
-        <Form
-          name="the-parent-form"
-          form={form}
-          layout="vertical">
-          <Divider orientation="left">Hombre</Divider>
-            <ExerciseField type="GYM" exercises={state.exercises} />
-            <ExerciseField type="FUNCTIONAL" exercises={state.exercises} />
-            <ExerciseField type="HOME" exercises={state.exercises} />
-          <Divider orientation="left">Mujer</Divider>
-            <ExerciseField type="GYM" exercises={state.exercises} />
-            <ExerciseField type="FUNCTIONAL" exercises={state.exercises} />
-            <ExerciseField type="HOME" exercises={state.exercises} />
-        </Form>
+          <Tabs tabPosition="top">
+            <Tabs.TabPane tab="Rutina para Gym" key="GYM">
+              <Form
+                name="the-parent-form"
+                form={form}
+                layout="vertical">
+                <Form.Item>
+                  <RoutineBuilderInput />
+                </Form.Item>
+              </Form>
+            </Tabs.TabPane>
+            <Tabs.TabPane tab="Rutina Funcional" key="FUNCTIONAL">
+              <Form
+                name="the-parent-form"
+                form={form}
+                layout="vertical">
+                <Form.Item>
+                  <RoutineBuilderInput />
+                </Form.Item>
+              </Form>
+            </Tabs.TabPane>
+            <Tabs.TabPane tab="Rutina en Casa" key="HOME">
+              <Form
+                name="the-parent-form"
+                form={form}
+                layout="vertical">
+                <Form.Item>
+                  <RoutineBuilderInput />
+                </Form.Item>
+              </Form>
+            </Tabs.TabPane>
+          </Tabs>
       </Modal>
     </ExerciseModalProvider>
   );
