@@ -1,0 +1,62 @@
+import { Layout, Menu } from 'antd';
+import {
+  DesktopOutlined,
+  PieChartOutlined,
+  UserOutlined,
+} from '@ant-design/icons';
+import { useState } from 'react';
+
+const { Header, Content, Footer, Sider } = Layout;
+const { SubMenu } = Menu;
+
+export function PanelLayout(
+  { children, breadcrumbs, selectedKeys }:
+  { children: any, breadcrumbs?: any, selectedKeys: string[] }) {
+  const [state, setState] = useState({
+    collapsed: false
+  });
+
+  const onCollapse = (collapsed: boolean) => {
+    setState({ collapsed });
+  };
+
+  const { collapsed } = state;
+    return (
+      <Layout style={{ minHeight: '100vh' }}>
+        <Sider collapsible collapsed={collapsed} onCollapse={onCollapse}>
+          <div className="logo" />
+          <Menu
+            theme="dark"
+            selectedKeys={selectedKeys}
+            mode="inline">
+            <Menu.Item key="exercises" icon={<PieChartOutlined />}>
+              Ejercicios
+            </Menu.Item>
+            <Menu.Item key="plans" icon={<DesktopOutlined />}>
+              Planes
+            </Menu.Item>
+            <SubMenu key="admin" icon={<UserOutlined />} title="Admin">
+              <Menu.Item key="configs">Configuraciones</Menu.Item>
+              <Menu.Item key="users">Usuarios</Menu.Item>
+            </SubMenu>
+          </Menu>
+        </Sider>
+        <Layout className="site-layout">
+          <Header
+            className="site-layout-background"
+            style={{ padding: 0 }} />
+          <Content style={{ margin: '0 16px' }}>
+            {breadcrumbs}
+            <div
+              className="site-layout-background"
+              style={{ padding: 24, minHeight: 360 }}>
+              {children}
+            </div>
+          </Content>
+          <Footer style={{ textAlign: 'center' }}>
+            Beneleit - Reto 120 © 2021
+          </Footer>
+        </Layout>
+      </Layout>
+    );
+}
