@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { Space, Table, Tag, List } from "antd";
 import { PageContainer } from "@ant-design/pro-layout";
-import { Extras } from "./components";
+import { Extras } from "../../../../components/plans";
 import { Section } from "@/components/shared";
 import { ExerciseModalContext, ExerciseModalProvider } from "@/contexts";
 import * as services from "@/services";
 import { Plan } from '@/types';
 import { useUpdateState } from '@/hooks';
 import { getReadableValue, routineTypes } from '@/utils';
-import { ListItem } from "./list-item";
-import { grid } from "./grid";
+import { ListItem } from "../../../../components/plans/list-item";
+import { grid } from "../../../../components/plans/grid";
 
 const PlansList: React.FC = () => {
   const [state, setState] = useState<{

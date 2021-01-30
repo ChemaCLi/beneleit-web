@@ -14,7 +14,12 @@ const firebaseConfig = {
   measurementId: "G-YNPDHCSB54"
 };
 
-firebase.initializeApp(firebaseConfig);
+try {
+  firebase.initializeApp(firebaseConfig);
+} catch (e){
+  console.error(e);
+}
+
 const firestore = firebase.firestore();
 
 export {
