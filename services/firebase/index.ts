@@ -2,6 +2,7 @@ import firebase from "firebase/app";
 import "firebase/analytics";
 import "firebase/auth";
 import "firebase/firestore";
+import "firebase/firebase-functions";
 
 const firebaseConfig = {
   apiKey: "AIzaSyATg4YpUFsC7czfUIN2FeKUC_fga_mutnk",
