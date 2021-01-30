@@ -1,11 +1,19 @@
-
-import React from "react";
-import { Breadcrumb, Button, Form, Input } from "antd";
+import React, { useEffect } from "react";
+import { Breadcrumb, Button } from "antd";
 import { PanelLayout, Section, PlanBuilder } from "@/components/shared";
 import { ExercisesSetModalProvider} from "@/contexts";
 import Link from 'next/link';
+import { PlanBuilderProvider } from "@/contexts/plan-builder";
 
-export default function ExercisesPage() {
+export default function NewPlanPage() {
+  useEffect(() => {
+    // loadPlanData();
+  }, []);
+
+  // const loadPlanData = async () => {
+  //   const data = await services.plans.getPlanData("SysqEasds5C6oTHEpjPw");
+  //   console.log({ data });
+  // };
 
   return (
     <PanelLayout
@@ -24,26 +32,9 @@ export default function ExercisesPage() {
         title="Plan"
         extra={<Button type="primary">Guardar</Button>}>
         <ExercisesSetModalProvider>
-          <Form layout="vertical">
-            <Form.Item
-              label="Título del plan"
-              name="name">
-              <Input placeholder="Ingresa un título..." />
-            </Form.Item>
-            <Form.Item
-              label="Subtítulo"
-              name="tinyDescription">
-              <Input placeholder="Ingresa un subtítulo..." />
-            </Form.Item>
-            <Form.Item
-              label="Descripción"
-              name="description">
-              <Input.TextArea
-                placeholder="Ingresa la descripción..."
-                rows={4} />
-            </Form.Item>
-          </Form>
-          <PlanBuilder planId={"a"} />
+          <PlanBuilderProvider>
+            <PlanBuilder planId={"a"} />
+          </PlanBuilderProvider>
         </ExercisesSetModalProvider>
       </Section>
     </PanelLayout>
