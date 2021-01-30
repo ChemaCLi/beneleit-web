@@ -1,0 +1,24 @@
+{
+  "hosting": {
+    "public": "out",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/",
+        "destination": "/exercises.html"
+      },
+      {
+        "source": "/plans",
+        "destination": "/plans.html"
+      },
+      {
+        "source": "/exercises",
+        "destination": "/exercises.html"
+      }
+    ]
+  }
+}
