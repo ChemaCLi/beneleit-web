@@ -1,6 +1,6 @@
 import React from "react";
 import { Card } from "antd";
-import styles from "./index.less";
+import styles from "@/components/section-container.module.css";
 import { CardProps } from "antd/lib/card";
 
 export function Section(props: CardProps) {
