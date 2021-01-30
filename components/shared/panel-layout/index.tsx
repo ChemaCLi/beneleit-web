@@ -5,6 +5,7 @@ import {
   UserOutlined,
 } from '@ant-design/icons';
 import { useState } from 'react';
+import Link from 'next/link';
 
 const { Header, Content, Footer, Sider } = Layout;
 const { SubMenu } = Menu;
@@ -30,10 +31,14 @@ export function PanelLayout(
             selectedKeys={selectedKeys}
             mode="inline">
             <Menu.Item key="exercises" icon={<PieChartOutlined />}>
-              Ejercicios
+              <Link href="/exercises">
+                <a>Ejercicios</a>
+              </Link>
             </Menu.Item>
             <Menu.Item key="plans" icon={<DesktopOutlined />}>
-              Planes
+              <Link href="/plans">
+                <a>Planes</a>
+              </Link>
             </Menu.Item>
             <SubMenu key="admin" icon={<UserOutlined />} title="Admin">
               <Menu.Item key="configs">Configuraciones</Menu.Item>

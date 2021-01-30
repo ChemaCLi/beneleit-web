@@ -2,6 +2,7 @@ import React from "react";
 import { Button, Space, Select } from "antd";
 import { Searchbar } from "@/components/shared";
 import { debounce } from "lodash";
+import Link from "next/link";
 
 export function Extras({ onFilter }: { onFilter?: any }) {
 
@@ -11,11 +12,13 @@ export function Extras({ onFilter }: { onFilter?: any }) {
 
   return (
     <Space style={{ overflow: "auto" }}>
-      <Button
-        type="primary"
-        onClick={() => window.location.href = "/plans/new"}>
-        Nuevo
-      </Button>
+      <Link href="/plans/new">
+        <a>
+          <Button type="primary">
+            Nuevo
+          </Button>
+        </a>
+      </Link>
       <Select placeholder="Nivel" style={{ width: "150px" }} />
       <Select placeholder="Tipo" style={{ width: "150px" }} />
       <Searchbar onChange={(e: any) => handleOnSearch(e.target.value)} />

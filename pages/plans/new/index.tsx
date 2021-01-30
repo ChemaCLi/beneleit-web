@@ -3,6 +3,7 @@ import React from "react";
 import { Breadcrumb, Button, Form, Input } from "antd";
 import { PanelLayout, Section, PlanBuilder } from "@/components/shared";
 import { ExercisesSetModalProvider} from "@/contexts";
+import Link from 'next/link';
 
 export default function ExercisesPage() {
 
@@ -11,7 +12,11 @@ export default function ExercisesPage() {
       selectedKeys={["plans"]}
       breadcrumbs={
         <Breadcrumb style={{ margin: '16px 0' }}>
-          <Breadcrumb.Item>Planes</Breadcrumb.Item>
+          <Breadcrumb.Item>
+            <Link href="/plans">
+              <a>Planes</a>
+            </Link>
+          </Breadcrumb.Item>
           <Breadcrumb.Item>Nuevo</Breadcrumb.Item>
         </Breadcrumb>
       }>
