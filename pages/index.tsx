@@ -1,67 +1,103 @@
-import Head from 'next/head'
-import styles from '../styles/Home.module.css'
+import React, { useState, useEffect } from "react";
+import { Breadcrumb, Table, Tag, Space } from "antd";
+import { PanelLayout, Section } from "@/components/shared";
+import { Extras } from "@/components/exercises";
+import { Exercise } from "@/types";
+import { useUpdateState } from "@/hooks";
+import * as services from "@/services";
+import { ExerciseModalProvider, ExerciseModalContext } from "@/contexts";
+import { genders, getReadableValue, routineTypes } from '@/utils';
 
-export default function Home() {
-  const myType: string =  "Hellow you";
+export default function ExercisesPage() {
+  const [state, setState] = useState<{
+    exercises: Exercise[],
+    loading: boolean
+  }>({
+    exercises: [],
+    loading: false
+  });
+
+  const { updateState } = useUpdateState(setState);
+
+  useEffect(() => {
+    getExercises();
+  }, []);
+
+  const getExercises = async (filterString?: string) => {
+    updateState({ loading: true });
+
+    const exercises = await services.exercises.getAll(filterString);
+
+    updateState({
+      exercises,
+      loading: false
+    })
+  };
+
+  const onFilter = (filterString?: string) => {
+    getExercises(filterString);
+  };
 
   return (
-    <div className={styles.container}>
-      <Head>
-        <title>{myType}</title>
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-
-      <main className={styles.main}>
-        <h1 className={styles.title}>
-          Welcome to <a href="https://nextjs.org">Next.js!</a>
-        </h1>
-
-        <p className={styles.description}>
-          Get started by editing{' '}
-          <code className={styles.code}>pages/index.js</code>
-        </p>
-
-        <div className={styles.grid}>
-          <a href="https://nextjs.org/docs" className={styles.card}>
-            <h3>Documentation &rarr;</h3>
-            <p>Find in-depth information about Next.js features and API.</p>
-          </a>
-
-          <a href="https://nextjs.org/learn" className={styles.card}>
-            <h3>Learn &rarr;</h3>
-            <p>Learn about Next.js in an interactive course with quizzes!</p>
-          </a>
-
-          <a
-            href="https://github.com/vercel/next.js/tree/master/examples"
-            className={styles.card}
-          >
-            <h3>Examples &rarr;</h3>
-            <p>Discover and deploy boilerplate example Next.js projects.</p>
-          </a>
-
-          <a
-            href="https://vercel.com/import?filter=next.js&utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"
-            className={styles.card}
-          >
-            <h3>Deploy &rarr;</h3>
-            <p>
-              Instantly deploy your Next.js site to a public URL with Vercel.
-            </p>
-          </a>
-        </div>
-      </main>
-
-      <footer className={styles.footer}>
-        <a
-          href="https://vercel.com?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Powered by{' '}
-          <img src="/vercel.svg" alt="Vercel Logo" className={styles.logo} />
-        </a>
-      </footer>
-    </div>
-  )
+    <PanelLayout
+      selectedKeys={["exercises"]}
+      breadcrumbs={
+        <Breadcrumb style={{ margin: '16px 0' }}>
+          <Breadcrumb.Item>Ejercicios</Breadcrumb.Item>
+        </Breadcrumb>
+      }>
+      <ExerciseModalProvider onRefetch={getExercises}>
+        <ExerciseModalContext.Consumer>
+          {({ openModal }) => (
+            <Section extra={<Extras onFilter={onFilter} />}>
+              <Table
+                dataSource={state.exercises}
+                loading={state.loading}>
+                <Table.Column
+                  dataIndex="name"
+                  title="Nombre" />
+                <Table.Column
+                  dataIndex="type"
+                  title="Tipo"
+                  render={(value) =>
+                    <Tag
+                      color={routineTypes.find(type => type.value === value)?.color}>
+                      {getReadableValue(routineTypes, value)}
+                    </Tag>
+                } />
+                <Table.Column
+                  dataIndex="gender"
+                  title="Género objetivo"
+                  render={(gender) =>
+                    <Tag
+                      color={genders.find(type => type.value === gender)?.color}>
+                      {getReadableValue(genders, gender)}
+                    </Tag>
+                } />
+                <Table.Column
+                  dataIndex="description"
+                  title="Descripción" />
+                <Table.Column
+                  dataIndex="id"
+                  title="Opciones"
+                  render={(id) => {
+                    return (
+                    <Space size="middle">
+                      <a onClick={() => openModal && openModal({ id }) }>
+                        Editar
+                      </a>
+                      <a
+                        style={{ color: "#b00" }}
+                        onClick={() => openModal && openModal({ id }) }>
+                        Eliminar
+                      </a>
+                    </Space>);
+                  }} />
+              </Table>
+            </Section>
+          )}
+        </ExerciseModalContext.Consumer>
+      </ExerciseModalProvider>
+    </PanelLayout>
+  );
 }

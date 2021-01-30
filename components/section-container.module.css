@@ -1,0 +1,10 @@
+.SectionContainer:hover {
+  box-shadow: 2px 2px 3px rgba(0, 0, 0, .1);
+  transition: all .1s;
+}
+
+.SectionContainer {
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: #ffffff;
+}

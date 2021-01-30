@@ -4,15 +4,25 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "export": "next export",
+    "build": "next build && next export",
+    "deploy": "next build && next export && firebase deploy",
+    "emulate": "next build && next export && firebase emulators:start"
   },
   "dependencies": {
+    "@ant-design/icons": "^4.4.0",
+    "@types/lodash": "^4.14.168",
+    "@types/next": "^9.0.0",
+    "@zeit/next-typescript": "^1.1.1",
+    "antd": "^4.11.2",
+    "firebase": "^8.2.5",
     "lodash": "^4.17.20",
     "moment": "^2.29.1",
     "next": "10.0.5",
     "react": "17.0.1",
-    "react-dom": "17.0.1"
+    "react-dom": "17.0.1",
+    "react-player": "^2.8.2"
   },
   "devDependencies": {
     "@types/node": "^14.14.22",
