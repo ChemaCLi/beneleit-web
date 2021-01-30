@@ -4,8 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "export": "next export",
+    "build": "next build && next export",
+    "deploy": "next build && next export && firebase deploy",
+    "emulate": "next build && next export && firebase emulators:start"
   },
   "dependencies": {
     "@ant-design/icons": "^4.4.0",
