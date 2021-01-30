@@ -1,2 +1,2 @@
 export * from "./phase-actions";
-export * from "./plan-action";
+export * from "./plan-actions";
