@@ -16,6 +16,14 @@
         "destination": "/plans.html"
       },
       {
+        "source": "/plans/new",
+        "destination": "/new/index.html"
+      },
+      {
+        "source": "/plans/:id",
+        "destination": "/plans/:id/index.html"
+      },
+      {
         "source": "/exercises",
         "destination": "/exercises.html"
       }
