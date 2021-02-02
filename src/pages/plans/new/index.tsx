@@ -22,7 +22,7 @@ export default function NewPlanPage() {
         <Breadcrumb style={{ margin: '16px 0' }}>
           <Breadcrumb.Item>
             <Link to="/plans">
-              <a>Planes</a>
+              Planes
             </Link>
           </Breadcrumb.Item>
           <Breadcrumb.Item>Nuevo</Breadcrumb.Item>

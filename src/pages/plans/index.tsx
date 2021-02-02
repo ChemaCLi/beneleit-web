@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Breadcrumb, List } from "antd";
+import { useHistory } from "react-router-dom";
 import { PanelLayout, Section } from "@/components/shared";
 import { Extras, ListItem } from "@/components/plans";
 import { grid } from "@/components/plans/grid";
@@ -19,6 +20,7 @@ export default function PlansPage() {
   });
 
   const { updateState } = useUpdateState(setState);
+  const history = useHistory();
 
   useEffect(() => {
     getPlans();
@@ -39,6 +41,10 @@ export default function PlansPage() {
     getPlans(filterString);
   };
 
+  const onClickItem = ({ id }: { id: string }) => {
+    history.push(`/plans/${id}`);
+  };
+
   return (
     <PanelLayout
       selectedKeys={["plans"]}
@@ -54,7 +60,7 @@ export default function PlansPage() {
             loadMore={<div style={{ margin: "auto" }}>Load more</div>}
             grid={grid}
             dataSource={state.plans}
-            renderItem={(plan) => <ListItem plan={plan} />} />
+            renderItem={(plan) => <ListItem onClick={onClickItem} plan={plan} />} />
         </Section>
       </ExerciseModalProvider>
     </PanelLayout>

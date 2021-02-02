@@ -1,4 +1,5 @@
 import './App.css';
+import 'antd/dist/antd.css';
 import {
   BrowserRouter,
   Switch,
@@ -7,7 +8,7 @@ import {
 import ExercisesPage from "@/pages/exercises";
 import PlansPage from "@/pages/plans";
 import NewPlanPage from "@/pages/plans/new";
-import 'antd/dist/antd.css';
+import PlanDetailsPage from "@/pages/plans/details";
 
 function App() {
   return (
@@ -26,7 +27,7 @@ function App() {
           <NewPlanPage />
         </Route>
         <Route path="/plans/:id">
-          <NewPlanPage />
+          <PlanDetailsPage />
         </Route>
       </Switch>
     </BrowserRouter>
