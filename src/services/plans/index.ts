@@ -45,9 +45,9 @@ export async function getById(id: string) {
 
 export async function getPlanData(id?: string) {
   if (!id)
-    throw "UID is required";
+    throw new Error("UID is required");
 
-  // const getPlanData = firebase.functions().httpsCallable("getPlanData");
+  const getPlanData = firebase.functions().httpsCallable("getPlanData");
 
-  // return (await getPlanData({ id: id }))?.data?.plan as Plan | undefined;
+  return (await getPlanData({ id: id }))?.data?.plan as Plan | undefined;
 }
