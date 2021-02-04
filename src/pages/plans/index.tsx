@@ -8,7 +8,7 @@ import { grid } from "@/components/plans/grid";
 import { Plan } from "@/types";
 import { useUpdateState } from "@/hooks";
 import * as services from "@/services";
-import { ExerciseModalProvider, ExerciseModalContext } from "@/contexts";
+import { ExerciseModalProvider } from "@/contexts";
 
 export default function PlansPage() {
   const [state, setState] = useState<{
@@ -24,6 +24,7 @@ export default function PlansPage() {
 
   useEffect(() => {
     getPlans();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const getPlans = async (filterString?: string) => {
@@ -60,7 +61,10 @@ export default function PlansPage() {
             loadMore={<div style={{ margin: "auto" }}>Load more</div>}
             grid={grid}
             dataSource={state.plans}
-            renderItem={(plan) => <ListItem onClick={onClickItem} plan={plan} />} />
+            renderItem={(plan) =>
+              <ListItem
+                onClick={onClickItem}
+                plan={plan} />} />
         </Section>
       </ExerciseModalProvider>
     </PanelLayout>
