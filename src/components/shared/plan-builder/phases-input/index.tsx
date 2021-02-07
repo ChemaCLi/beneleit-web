@@ -6,7 +6,7 @@ import * as uid from "uuid";
 import { PhaseItem } from "./phase-item";
 import styles from "../../../planbuilder.module.css";
 
-export function PhaseInput(props: { phases?: Phase[] }) {
+export function PhasesInput(props: PhasesInputProps) {
   const [phases, setPhases] = useState<Phase[]>([]);
 
   useEffect(() => {

@@ -2,7 +2,7 @@
 import React, { useEffect } from "react";
 import { Form, Input } from "antd";
 import { Plan } from "@/types";
-import { PhaseInput } from "./phases-input";
+import { PhasesInput } from "./phases-input";
 
 export function PlanBuilder({ plan }: { plan?: Plan }) {
   const [form] = Form.useForm();
@@ -46,7 +46,7 @@ export function PlanBuilder({ plan }: { plan?: Plan }) {
       </Form.Item>
       <Form.Item
         name="phases">
-        <PhaseInput phases={plan?.phases} />
+        <PhasesInput />
       </Form.Item>
     </Form>
     </>
