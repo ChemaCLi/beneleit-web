@@ -24,9 +24,9 @@ export function PhasesInput(props: PhasesInputProps) {
     });
   };
 
-  const onChange = (updatedPhase: Phase) => {
-    console.log("phases...", updatedPhase);
-    return updatedPhase;
+  const onChange = (updatedPhases: Phase[]) => {
+    console.log("phases...", updatedPhases);
+    props.onChange && props.onChange(updatedPhases);
   };
 
   return (
@@ -36,8 +36,7 @@ export function PhasesInput(props: PhasesInputProps) {
       <CompositeField
         value={props.value}
         isAddDisabled={true}
-        onChange={onChange}
-        addLabel="Agregar fase">
+        onChange={onChange}>
         {({ items, addNew, removeItem, replaceItemAtIndex }: any) => {
           return (
             <div style={{ width: "100%" }}>
@@ -47,7 +46,10 @@ export function PhasesInput(props: PhasesInputProps) {
                     key={phase.id}
                     className={styles.phaseContainer}
                     header={`Fase ${idx + 1}`}>
-                    <PhaseItem />
+                    <PhaseItem
+                      phase={phase}
+                      onChange={(phase: Phase) =>
+                        replaceItemAtIndex(idx, phase)} />
                   </Collapse.Panel>
                 ))}
               </Collapse>

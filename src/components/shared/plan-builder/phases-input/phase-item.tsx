@@ -1,14 +1,29 @@
-import React from "react";
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useEffect } from "react";
 import { Form, Input, Typography } from "antd";
 import { SessionsInput } from "./sessions-input";
+import { Phase } from "@/types";
 
-export function PhaseItem() {
+export function PhaseItem({ onChange, phase }
+  : { onChange?: (phase: Phase) => any, phase: Phase }) {
 
   const [form] = Form.useForm();
 
+  useEffect(() => {
+    form.setFieldsValue(phase);
+  }, [])
+
+  const onValuesChange = (changedValues: any = {}, values: any) => {
+    const updatedPhase = Object.assign(phase, changedValues);
+    onChange && onChange(updatedPhase as Phase)
+  };
+
   return (
     <>
-      <Form form={form} layout="vertical">
+      <Form
+        onValuesChange={onValuesChange}
+        form={form}
+        layout="vertical">
         <Form.Item
           label="Título de la fase"
           name="name">
