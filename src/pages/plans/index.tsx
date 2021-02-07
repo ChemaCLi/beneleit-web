@@ -58,7 +58,6 @@ export default function PlansPage() {
         <Section extra={<Extras onFilter={onFilter} />}>
           <List
             loading={state.loading}
-            loadMore={<div style={{ margin: "auto" }}>Load more</div>}
             grid={grid}
             dataSource={state.plans}
             renderItem={(plan) =>
