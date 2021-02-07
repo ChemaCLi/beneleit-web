@@ -9,8 +9,9 @@ export function SessionsInput() {
 
   const onAddSession = () => {
     setSessions(sessions => {
-      sessions.push({ id: `mock-id-session-${sessions.length.toString()}` })
-      return (sessions);
+      const updatedSessions = Array.from(sessions);
+      updatedSessions.push({ id: `mock-id-session-${sessions.length.toString()}` })
+      return updatedSessions;
     });
   };
 
