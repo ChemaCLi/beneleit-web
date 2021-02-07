@@ -12,14 +12,6 @@ export function PlanBuilder(props: {
     props.form.setFieldsValue(props.plan);
   }, [props.plan]);
 
-  if (!props.plan?.id) {
-    return (
-      <div>
-        Agrega la información básica del plan para empezar a configurarlo
-      </div>
-    );
-  }
-
   return (
     <>
     <Form form={props.form} layout="vertical">
