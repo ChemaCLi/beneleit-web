@@ -36,7 +36,7 @@ export function CompositeField({
         ]
       })
     }
-  }, [])
+  }, [value])
 
   const handleMaxReached = (items: any[]) => {
     if(typeof maxItems !== "undefined") {

@@ -15,15 +15,6 @@ export function PhasesInput(props: PhasesInputProps) {
     setPhases(props.value ?? []);
   }, [props.value]);
 
-  const onAddPhase = () => {
-    setPhases(phases => {
-      const updatedPhases = Array.from(phases);
-      updatedPhases.push({ id: uid.v4() })
-
-      return updatedPhases;
-    });
-  };
-
   const onChange = (updatedPhases: Phase[]) => {
     console.log("phases...", updatedPhases);
     props.onChange && props.onChange(updatedPhases);
@@ -34,7 +25,7 @@ export function PhasesInput(props: PhasesInputProps) {
       headStyle={{ backgroundColor: "#001529", color: "#fff" }}
       title="Configuración del plan">
       <CompositeField
-        value={props.value}
+        value={phases}
         isAddDisabled={true}
         onChange={onChange}>
         {({ items, addNew, removeItem, replaceItemAtIndex }: any) => {
