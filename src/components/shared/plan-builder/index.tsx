@@ -1,17 +1,18 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect } from "react";
-import { Form, Input } from "antd";
+import { Form, FormInstance, Input } from "antd";
 import { Plan } from "@/types";
 import { PhasesInput } from "./phases-input";
 
-export function PlanBuilder({ plan }: { plan?: Plan }) {
-  const [form] = Form.useForm();
-
+export function PlanBuilder(props: {
+  plan?: Plan,
+  form: FormInstance<any>
+}) {
   useEffect(() => {
-    form.setFieldsValue(plan);
-  }, [plan]);
+    props.form.setFieldsValue(props.plan);
+  }, [props.plan]);
 
-  if (!plan?.id) {
+  if (!props.plan?.id) {
     return (
       <div>
         Agrega la información básica del plan para empezar a configurarlo
@@ -21,7 +22,7 @@ export function PlanBuilder({ plan }: { plan?: Plan }) {
 
   return (
     <>
-    <Form form={form} layout="vertical">
+    <Form form={props.form} layout="vertical">
       <Form.Item
         label="Título del plan"
         name="name">

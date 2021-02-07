@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Breadcrumb, Button } from "antd";
+import { Breadcrumb, Button, Form } from "antd";
 import { PanelLayout, Section, PlanBuilder } from "@/components/shared";
 import { ExercisesSetModalProvider} from "@/contexts";
 import { Link } from "react-router-dom";
@@ -14,6 +14,8 @@ export default function NewPlanPage() {
   //   const data = await services.plans.getPlanData("SysqEasds5C6oTHEpjPw");
   //   console.log({ data });
   // };
+
+  const [form] = Form.useForm();
 
   return (
     <PanelLayout
@@ -33,7 +35,7 @@ export default function NewPlanPage() {
         extra={<Button type="primary">Guardar</Button>}>
         <ExercisesSetModalProvider>
           <PlanBuilderProvider>
-            <PlanBuilder />
+            <PlanBuilder form={form} />
           </PlanBuilderProvider>
         </ExercisesSetModalProvider>
       </Section>
