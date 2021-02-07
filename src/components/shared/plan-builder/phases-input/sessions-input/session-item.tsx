@@ -1,9 +1,11 @@
-import React, { useContext } from "react";
-import { Button, Card, List, Space, Typography } from "antd";
+import React, { useContext, useState } from "react";
+import { Button, Card, Space, Typography } from "antd";
 import { DownOutlined, EditOutlined, ThunderboltOutlined, UpOutlined } from "@ant-design/icons";
 import { ExercisesSetModalContext } from "@/contexts";
+import { Session } from "@/types";
 
 export function SessionItem({ idx }: { idx: number }) {
+  const [session, setSession] = useState<Session | undefined>(undefined);
 
   const {
     openModal: openExercisesSetModal
@@ -42,8 +44,14 @@ export function SessionItem({ idx }: { idx: number }) {
           <Button type="dashed" icon={<DownOutlined />}></Button>
         </Space>
       </Space>
-      <List
-        locale={{ emptyText: "Esta sesión no tiene ejercicios" }} />
+      {session?.routines?.length ?
+        <Typography.Text>
+          Has click en el botón <EditOutlined /> para ver
+          las rutinas de la sesión
+        </Typography.Text>
+        : <Typography.Text type="secondary">
+          Esta sesión no tiene rutinas aún
+        </Typography.Text>}
     </Card>
   );
 }
