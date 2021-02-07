@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Button, Card, Collapse } from "antd";
 import { PlusCircleOutlined } from '@ant-design/icons';
-import { Phase } from "@/types";
 import * as uid from "uuid";
+import { Phase } from "@/types";
 import { PhaseItem } from "./phase-item";
 import styles from "../../../planbuilder.module.css";
 import { PhasesInputProps } from "./types";
@@ -16,8 +16,10 @@ export function PhasesInput(props: PhasesInputProps) {
 
   const onAddPhase = () => {
     setPhases(phases => {
-      phases.push({ id: uid.v4() })
-      return (phases);
+      const updatedPhases = Array.from(phases);
+      updatedPhases.push({ id: uid.v4() })
+
+      return updatedPhases;
     });
   };
 
