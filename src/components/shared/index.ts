@@ -4,3 +4,4 @@ export * from "./plan-builder";
 export * from "./searchbar";
 export * from "./section";
 export * from "./visibility";
+export * from "./composite-field";
