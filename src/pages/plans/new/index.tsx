@@ -33,7 +33,7 @@ export default function NewPlanPage() {
         extra={<Button type="primary">Guardar</Button>}>
         <ExercisesSetModalProvider>
           <PlanBuilderProvider>
-            <PlanBuilder planId={"a"} />
+            <PlanBuilder />
           </PlanBuilderProvider>
         </ExercisesSetModalProvider>
       </Section>

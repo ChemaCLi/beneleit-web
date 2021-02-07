@@ -21,9 +21,11 @@ export function PhaseItem() {
     });
   };
 
+  const [form2] = Form.useForm();
+
   return (
     <>
-      <Form layout="vertical">
+      <Form name="form2" form={form2} layout="vertical">
         <Form.Item
           label="Título de la fase"
           name="name">
