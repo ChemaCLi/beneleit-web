@@ -5,13 +5,14 @@ import { Phase } from "@/types";
 import * as uid from "uuid";
 import { PhaseItem } from "./phase-item";
 import styles from "../../../planbuilder.module.css";
+import { PhasesInputProps } from "./types";
 
 export function PhasesInput(props: PhasesInputProps) {
   const [phases, setPhases] = useState<Phase[]>([]);
 
   useEffect(() => {
-    setPhases(props.phases ?? []);
-  }, [props.phases]);
+    setPhases(props.value ?? []);
+  }, [props.value]);
 
   const onAddPhase = () => {
     setPhases(phases => {
@@ -20,27 +21,31 @@ export function PhasesInput(props: PhasesInputProps) {
     });
   };
 
+  const onChange = (updatedPhase: Phase) => {
+    return updatedPhase;
+  };
+
   return (
     <Card
-        headStyle={{ backgroundColor: "#001529", color: "#fff" }}
-        title="Configuración del plan">
-        <Collapse accordion defaultActiveKey={["1"]}>
-          {phases.map((phase, idx) => (
-            <Collapse.Panel
-              key={phase.id}
-              className={styles.phaseContainer}
-              header={`Fase ${idx + 1}`}>
-              <PhaseItem />
-            </Collapse.Panel>
-          ))}
-        </Collapse>
-        <Button
-          onClick={onAddPhase}
-          style={{ width: "100%", marginTop: "20px" }}
-          icon={<PlusCircleOutlined />}
-          type="ghost">
-          Agregar fase
-        </Button>
-      </Card>
+      headStyle={{ backgroundColor: "#001529", color: "#fff" }}
+      title="Configuración del plan">
+      <Collapse accordion defaultActiveKey={["1"]}>
+        {phases.map((phase, idx) => (
+          <Collapse.Panel
+            key={phase.id}
+            className={styles.phaseContainer}
+            header={`Fase ${idx + 1}`}>
+            <PhaseItem />
+          </Collapse.Panel>
+        ))}
+      </Collapse>
+      <Button
+        onClick={onAddPhase}
+        style={{ width: "100%", marginTop: "20px" }}
+        icon={<PlusCircleOutlined />}
+        type="ghost">
+        Agregar fase
+      </Button>
+    </Card>
   );
 }

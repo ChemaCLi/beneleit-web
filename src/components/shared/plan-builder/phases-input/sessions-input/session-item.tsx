@@ -1,6 +1,6 @@
-import { DownOutlined, EditOutlined, ThunderboltOutlined, UpOutlined } from "@ant-design/icons";
-import { Button, Card, List, Space, Typography } from "antd";
 import React, { useContext } from "react";
+import { Button, Card, List, Space, Typography } from "antd";
+import { DownOutlined, EditOutlined, ThunderboltOutlined, UpOutlined } from "@ant-design/icons";
 import { ExercisesSetModalContext } from "@/contexts";
 
 export function SessionItem({ idx }: { idx: number }) {
