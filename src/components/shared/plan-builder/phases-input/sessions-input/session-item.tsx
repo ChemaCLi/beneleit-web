@@ -1,15 +1,31 @@
-import React, { useContext, useState } from "react";
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useContext, useEffect, useState } from "react";
 import { Button, Card, Space, Typography } from "antd";
-import { DownOutlined, EditOutlined, ThunderboltOutlined, UpOutlined } from "@ant-design/icons";
+import { DownOutlined, EditOutlined, ThunderboltOutlined, UpOutlined, DeleteOutlined } from "@ant-design/icons";
 import { ExercisesSetModalContext } from "@/contexts";
-import { Session } from "@/types";
+import { Routine, Session } from "@/types";
 
-export function SessionItem({ idx }: { idx: number }) {
+export function SessionItem(props: { session: Session, onChange: (session: Session) => any, idx: number }) {
   const [session, setSession] = useState<Session | undefined>(undefined);
 
   const {
-    openModal: openExercisesSetModal
+    openModal: openExercisesSetModal,
+    setSaveCallback
   } = useContext(ExercisesSetModalContext);
+
+  const onRemoveSession = () => {
+
+  };
+
+  const onRoutinesModalSave = (routines: Routine[]) => {
+    console.log(routines);
+  };
+
+  setSaveCallback && setSaveCallback(onRoutinesModalSave);
+
+  useEffect(() => {
+    setSession(props.session);
+  }, []);
 
   return (
     <Card
@@ -26,7 +42,7 @@ export function SessionItem({ idx }: { idx: number }) {
           width: "100%"
         }}>
         <Typography.Paragraph>
-          <ThunderboltOutlined /> {`Sesión ${idx + 1}` }
+          <ThunderboltOutlined /> {`Sesión ${props.idx + 1}` }
         </Typography.Paragraph>
         <Space
           style={{
@@ -42,6 +58,11 @@ export function SessionItem({ idx }: { idx: number }) {
           </Button>
           <Button type="dashed" icon={<UpOutlined />}></Button>
           <Button type="dashed" icon={<DownOutlined />}></Button>
+          <Button
+            type="dashed"
+            onChange={onRemoveSession}
+            icon={<DeleteOutlined />}>
+          </Button>
         </Space>
       </Space>
       {session?.routines?.length ?
