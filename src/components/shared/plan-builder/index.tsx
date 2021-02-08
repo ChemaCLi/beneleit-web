@@ -14,34 +14,34 @@ export function PlanBuilder(props: {
 
   return (
     <>
-    <Form form={props.form} layout="vertical">
-      <Form.Item
-        label="Título del plan"
-        name="name">
-        <Input placeholder="Ingresa un título..." />
-      </Form.Item>
-      <Form.Item
-        label="Subtítulo"
-        name="tinyDescription">
-        <Input placeholder="Ingresa un subtítulo..." />
-      </Form.Item>
-      <Form.Item
-        label="URL del cover"
-        name="coverUrl">
-        <Input placeholder="Ingresa la url de la foto del cover..." />
-      </Form.Item>
-      <Form.Item
-        label="Descripción"
-        name="description">
-        <Input.TextArea
-          placeholder="Ingresa la descripción..."
-          rows={4} />
-      </Form.Item>
-      <Form.Item
-        name="phases">
-        <PhasesInput />
-      </Form.Item>
-    </Form>
+      <Form form={props.form} layout="vertical">
+        <Form.Item
+          label="Título del plan"
+          name="name">
+          <Input placeholder="Ingresa un título..." />
+        </Form.Item>
+        <Form.Item
+          label="Subtítulo"
+          name="tinyDescription">
+          <Input placeholder="Ingresa un subtítulo..." />
+        </Form.Item>
+        <Form.Item
+          label="URL del cover"
+          name="coverUrl">
+          <Input placeholder="Ingresa la url de la foto del cover..." />
+        </Form.Item>
+        <Form.Item
+          label="Descripción"
+          name="description">
+          <Input.TextArea
+            placeholder="Ingresa la descripción..."
+            rows={4} />
+        </Form.Item>
+        <Form.Item
+          name="phases">
+          <PhasesInput />
+        </Form.Item>
+      </Form>
     </>
   );
 }
