@@ -15,7 +15,6 @@ export function SessionsInput(props: SessionsInputProps) {
   }, [props.value]);
 
   const onChange = (updatedSessions: Session[]) => {
-    console.log("sessions...", updatedSessions);
     props.onChange && props.onChange(updatedSessions);
   };
 

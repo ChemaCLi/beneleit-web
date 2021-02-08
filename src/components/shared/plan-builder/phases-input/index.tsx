@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Card, Collapse, Space } from "antd";
+import { Button, Card, Collapse } from "antd";
 import { PlusCircleOutlined } from '@ant-design/icons';
 import * as uid from "uuid";
 import { Phase } from "@/types";
@@ -16,7 +16,6 @@ export function PhasesInput(props: PhasesInputProps) {
   }, [props.value]);
 
   const onChange = (updatedPhases: Phase[]) => {
-    console.log("phases...", updatedPhases);
     props.onChange && props.onChange(updatedPhases);
   };
 
