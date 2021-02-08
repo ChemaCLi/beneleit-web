@@ -1,8 +1,8 @@
-import { Exercise } from "@/types";
+import { Routine } from "@/types";
 
 export interface ExercisesSetModalProviderState {
   isOpen: boolean;
   loading: boolean;
   fetching: boolean;
-  data?: Partial<Exercise>;
+  routines?: Routine[];
 }
