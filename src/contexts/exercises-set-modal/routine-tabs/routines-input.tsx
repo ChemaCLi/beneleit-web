@@ -6,10 +6,20 @@ import { Exercise } from "@/types";
 export function RoutinesInput(props: { onChange?: any, value?: any, exercises: Exercise[] }) {  
   const [form] = Form.useForm();
 
-  console.log({ routines: props.value })
-
   const onFormValuesChange = (changedValues: any, allValues: any) => {
-    console.log(allValues)
+    const routines = [];
+
+    if (allValues.gymRoutine)
+      routines.push(allValues.gymRoutine);
+
+    if (allValues.functionalRoutine)
+      routines.push(allValues.functionalRoutine);
+
+    if (allValues.homeRoutine)
+      routines.push(allValues.homeRoutine);
+
+    props.onChange && props.onChange(routines);
+    // console.log(routines);
   };
 
   return (
