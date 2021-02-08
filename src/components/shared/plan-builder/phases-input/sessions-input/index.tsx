@@ -31,7 +31,12 @@ export function SessionsInput(props: SessionsInputProps) {
                 rowKey={session => session.id}
                 locale={{ emptyText: "Esta fase no tiene sesiones" }}
                 dataSource={sessions as Session[]}
-                renderItem={(session, idx) => <SessionItem idx={idx} />} />
+                renderItem={(session, idx) =>
+                  <SessionItem
+                    idx={idx}
+                    onChange={(session: Session) =>
+                      replaceItemAtIndex(idx, session)}
+                    session={session} />} />
               <Button
                 onClick={() => addNew({ id: uid.v4() })}
                 style={{ width: "100%" }}
