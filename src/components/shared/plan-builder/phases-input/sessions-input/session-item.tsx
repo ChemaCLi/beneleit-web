@@ -51,7 +51,8 @@ export function SessionItem(props: { session: Session, onChange: (session: Sessi
             width: "100%"
           }}>
           <Button
-            onClick={() => openExercisesSetModal && openExercisesSetModal()}
+            onClick={() =>
+              openExercisesSetModal && openExercisesSetModal(session?.routines)}
             type="text"
             icon={<EditOutlined />}>
             Editar

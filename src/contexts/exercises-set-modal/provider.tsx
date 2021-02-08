@@ -9,9 +9,8 @@ import { useUpdateState } from "@/hooks";
 export function ExercisesSetModalProvider({ children, onRefetch }: any) {
   const [state, setState] = useState<ExercisesSetModalProviderState>({
     isOpen: false,
-    loading: false,
-    fetching: false,
-    routines: []
+    maleRoutines: [],
+    femaleRoutines: [],
   });
 
   const { updateState } = useUpdateState(setState);
@@ -23,13 +22,18 @@ export function ExercisesSetModalProvider({ children, onRefetch }: any) {
   };
 
   const openModal = async (routines?: Routine[]) => {
+    routines = routines ?? [];
+
     try {
-      updateState({ fetching: true });
-  
+      const femaleRoutines = routines
+        .filter(routine => routine.gender === "FEMALE");
+      const maleRoutines = routines
+        .filter(routine => routine.gender === "MALE");
+
       updateState({
         isOpen: true,
-        fetching: false,
-        routines,
+        femaleRoutines,
+        maleRoutines,
       });
     } catch (e) {
       message.error("Error al cargar datos de la modal");
@@ -40,8 +44,6 @@ export function ExercisesSetModalProvider({ children, onRefetch }: any) {
     updateState({
       isOpen: false,
       routines: undefined,
-      fetching: false,
-      loading: false
     });
   };
 
@@ -49,14 +51,17 @@ export function ExercisesSetModalProvider({ children, onRefetch }: any) {
     closeModal();
   };
 
-  const onSave = () => {    
+  const onSave = (femaleRoutines?: Routine[], maleRoutines?: Routine[]) => {
+    const routines = (femaleRoutines || [])
+      ?.concat(maleRoutines || []);
+ 
     try {
       updateState({ loading: true });
 
       closeModal && closeModal();
   
       updateState({ loading: false });
-      saveCallback && saveCallback(state.routines || []);
+      saveCallback && saveCallback(routines || []);
 
       message.info("Configuración actualizada. No olvides guardar los cambios.");
       onRefetch && onRefetch();
@@ -64,7 +69,7 @@ export function ExercisesSetModalProvider({ children, onRefetch }: any) {
       console.error(e);
       message.error("Ocurrió un error");
     } finally {
-      return state.routines || []
+      return routines;
     }
   };
 
@@ -76,9 +81,8 @@ export function ExercisesSetModalProvider({ children, onRefetch }: any) {
         onCancel,
         closeModal,
         onSave,
-        loading: state.loading,
-        fetching: state.fetching,
-        routines: state.routines,
+        maleRoutines: state.maleRoutines,
+        femaleRoutines: state.femaleRoutines,
         setSaveCallback
       }}>
       <ExerciseModal />

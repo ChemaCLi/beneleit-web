@@ -1,6 +1,7 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useContext, useEffect, useState } from "react";
 import { Modal, Form, message, Tabs } from "antd";
-import { Exercise } from "@/types";
+import { Exercise, Routine } from "@/types";
 import { ExercisesSetModalContext } from "./context";
 import { ExerciseModalProvider } from "../exercise-modal";
 import { useUpdateState } from "@/hooks";
@@ -12,18 +13,21 @@ export function ExerciseModal() {
     onCancel,
     isOpen,
     onSave,
-    loading,
-    routines
+    femaleRoutines,
+    maleRoutines
   } = useContext(ExercisesSetModalContext);
 
-  const [form] = Form.useForm();
+  const [femaleRoutinesForm] = Form.useForm();
+  const [maleRoutinesForm] = Form.useForm();
 
   const [state, setState] = useState<{
+    routines: Routine[],
     exercises: Exercise[],
     loading: boolean
   }>({
-    exercises: [],
-    loading: false
+    routines: [],
+    loading: false,
+    exercises: []
   });
 
   const { updateState } = useUpdateState(setState);
@@ -33,10 +37,37 @@ export function ExerciseModal() {
   }, []);
 
   useEffect(() => {
-    if (routines) {
-      form.setFieldsValue(routines);
+    if (femaleRoutines) {
+      femaleRoutinesForm.setFieldsValue({ routines: femaleRoutines });
     }
-  }, [routines]);
+
+    if (maleRoutines) {
+      maleRoutinesForm.setFieldsValue({ routines: maleRoutines });
+    }
+  }, [femaleRoutines, maleRoutines]);
+
+  const handleOnOk = async () => {
+    try {
+      await femaleRoutinesForm.validateFields();
+      await maleRoutinesForm.validateFields();
+
+      let femaleRoutines = femaleRoutinesForm.getFieldValue("routines");
+      let maleRoutiness = maleRoutinesForm.getFieldValue("routines");
+  
+      onSave && await onSave(femaleRoutines, maleRoutiness);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      femaleRoutinesForm.resetFields();
+      maleRoutinesForm.resetFields();
+    }
+  };
+
+  const handleOnCancel = () => {
+    femaleRoutinesForm.resetFields();
+    maleRoutinesForm.resetFields();
+    onCancel && onCancel();
+  }
 
   const getExercises = async (filterString?: string) => {
     updateState({ loading: true });
@@ -47,27 +78,6 @@ export function ExerciseModal() {
       exercises,
       loading: false
     })
-  }
-
-  const handleOnOk = async () => {
-    try {
-      await form.validateFields();
-      let values = form.getFieldsValue();
-  
-      if (routines)
-        values = Object.assign(routines, values);
-  
-      onSave && await onSave();
-    } catch (e) {
-      console.error(e);
-    } finally {
-      form.resetFields();
-    }
-  };
-
-  const handleOnCancel = () => {
-    form.resetFields();
-    onCancel && onCancel();
   }
 
   const onRefetch = () => {
@@ -82,8 +92,7 @@ export function ExerciseModal() {
     <ExerciseModalProvider onRefetch={onRefetch}>
       <Modal
         width={1000}
-        title={"Set de ejercicios"}
-        okButtonProps={{ loading }}
+        title={"Configuración de las rutinas"}
         okText={"Guardar"}
         cancelText={"Cancelar"}
         onOk={handleOnOk}
@@ -91,10 +100,14 @@ export function ExerciseModal() {
         visible={isOpen}>
         <Tabs tabPosition="left">
           <Tabs.TabPane tab="Hombre" key="MALE">
-            <RoutineTabs form={form} exercises={state.exercises} />
+            <RoutineTabs
+              form={maleRoutinesForm}
+              exercises={state.exercises} />
           </Tabs.TabPane>
           <Tabs.TabPane tab="Mujer" key="FEMALE">
-            <RoutineTabs form={form} exercises={state.exercises} />
+            <RoutineTabs
+              form={femaleRoutinesForm}
+              exercises={state.exercises} />
           </Tabs.TabPane>
         </Tabs>
       </Modal>

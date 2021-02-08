@@ -4,13 +4,12 @@ import { Routine } from "@/types";
 export const ExercisesSetModalContext = createContext
   <ExerciseModalContextValue>({ });
 interface ExerciseModalContextValue {
-  loading?: boolean;
-  fetching?: boolean;
   openModal?: (routines?: Routine[]) => any;
   isOpen?: boolean;
   onCancel?: () => any;
   closeModal?: () => any;
-  onSave?: () => Routine[];
-  routines?: Routine[];
+  onSave?: (...args: any) => Routine[];
+  femaleRoutines?: Routine[];
+  maleRoutines?: Routine[];
   setSaveCallback?: (callback: (routines: Routine[]) => any) => any;
 }

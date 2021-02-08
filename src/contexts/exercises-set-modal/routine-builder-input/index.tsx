@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Button, Space, List } from "antd";
+import * as uid from "uuid";
 import { PlusCircleOutlined } from "@ant-design/icons";
 import { RoutineItem } from "./routine-item";
 import { BlockType, Exercise, ExerciseItem } from "@/types";
@@ -19,8 +20,8 @@ export function RoutineBuilderInput({
 
   const onAddItem = (type: BlockType) => {
     setState(prevState => {
-      prevState.routineItems.push({ id: "", type });
-
+      prevState.routineItems.push({ id: uid.v4(), type });
+      onChange && onChange({ id: "hello you" })
       return {
         ...prevState,
         routineItems: prevState.routineItems
