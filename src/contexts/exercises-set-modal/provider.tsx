@@ -3,8 +3,7 @@ import { message } from "antd";
 import { ExercisesSetModalContext } from "./context";
 import { ExerciseModal } from "./modal";
 import { ExercisesSetModalProviderState } from "./types";
-import * as services from "@/services";
-import { Exercise } from "@/types";
+import { Routine } from "@/types";
 import { useUpdateState } from "@/hooks";
 
 export function ExercisesSetModalProvider({ children, onRefetch }: any) {
@@ -12,25 +11,25 @@ export function ExercisesSetModalProvider({ children, onRefetch }: any) {
     isOpen: false,
     loading: false,
     fetching: false,
-    data: undefined
+    routines: []
   });
 
   const { updateState } = useUpdateState(setState);
 
-  const openModal = async (exercise?: Partial<Exercise>) => {
+  let saveCallback: (args: Routine[]) => any | undefined | null;
+
+  const setSaveCallback = (callback: (args: Routine[]) => any) => {
+    saveCallback = callback;
+  };
+
+  const openModal = async (routines?: Routine[]) => {
     try {
       updateState({ fetching: true });
-  
-      let exerciseData = undefined;
-  
-      if (exercise) {
-        // exerciseData = await services.exercises.getById(exercise?.id || "");
-      }
   
       updateState({
         isOpen: true,
         fetching: false,
-        data: exerciseData
+        routines,
       });
     } catch (e) {
       message.error("Error al cargar datos de la modal");
@@ -40,7 +39,7 @@ export function ExercisesSetModalProvider({ children, onRefetch }: any) {
   const closeModal = () => {
     updateState({
       isOpen: false,
-      data: undefined,
+      routines: undefined,
       fetching: false,
       loading: false
     });
@@ -50,24 +49,22 @@ export function ExercisesSetModalProvider({ children, onRefetch }: any) {
     closeModal();
   };
 
-  const onSave = async (exercise: Partial<Exercise>) => {
-    const dismissLoading = message.loading("Guardando...");
-    
+  const onSave = () => {    
     try {
       updateState({ loading: true });
 
-      await services.exercises.upsert(exercise);
       closeModal && closeModal();
   
       updateState({ loading: false });
-      message.success("Ejercicio guardado");
+      saveCallback && saveCallback(state.routines || []);
 
-      onRefetch();
+      message.info("Configuración actualizada. No olvides guardar los cambios.");
+      onRefetch && onRefetch();
     } catch (e) {
       console.error(e);
       message.error("Ocurrió un error");
     } finally {
-      dismissLoading();
+      return state.routines || []
     }
   };
 
@@ -81,7 +78,8 @@ export function ExercisesSetModalProvider({ children, onRefetch }: any) {
         onSave,
         loading: state.loading,
         fetching: state.fetching,
-        data: state.data
+        routines: state.routines,
+        setSaveCallback
       }}>
       <ExerciseModal />
       {children}

@@ -13,7 +13,7 @@ export function ExerciseModal() {
     isOpen,
     onSave,
     loading,
-    data
+    routines
   } = useContext(ExercisesSetModalContext);
 
   const [form] = Form.useForm();
@@ -33,10 +33,10 @@ export function ExerciseModal() {
   }, []);
 
   useEffect(() => {
-    if (data) {
-      form.setFieldsValue(data);
+    if (routines) {
+      form.setFieldsValue(routines);
     }
-  }, [data]);
+  }, [routines]);
 
   const getExercises = async (filterString?: string) => {
     updateState({ loading: true });
@@ -54,10 +54,10 @@ export function ExerciseModal() {
       await form.validateFields();
       let values = form.getFieldsValue();
   
-      if (data)
-        values = Object.assign(data, values);
+      if (routines)
+        values = Object.assign(routines, values);
   
-      onSave && await onSave(values as Exercise);
+      onSave && await onSave();
     } catch (e) {
       console.error(e);
     } finally {
