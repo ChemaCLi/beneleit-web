@@ -7,8 +7,15 @@ export async function upsert(plan: Partial<Plan>) {
 
   if (plan.id) {
     await firestore.collection("plans").doc(plan.id).update(plan);
+    return plan;
   } else {
-    await firestore.collection("plans").add(plan);
+    const planDocRef = await firestore.collection("plans").add(plan);
+    const planSnapshot = await planDocRef.get();
+    const planData = planSnapshot.data() || {};
+
+    Object.assign(planData, { id: planSnapshot.id });
+
+    return planData as Plan;
   }
 }
 
