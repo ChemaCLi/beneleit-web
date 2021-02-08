@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState } from "react";
 import { Breadcrumb, Button, Form } from "antd";
 import { useParams } from 'react-router-dom'
@@ -17,7 +18,6 @@ export default function PlanDetailsPage() {
 
   useEffect(() => {
     loadPlanData();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const loadPlanData = async () => {
