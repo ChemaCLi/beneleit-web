@@ -101,11 +101,13 @@ export function ExerciseModal() {
         <Tabs tabPosition="left">
           <Tabs.TabPane tab="Hombre" key="MALE">
             <RoutineTabs
+              gender="MALE"
               form={maleRoutinesForm}
               exercises={state.exercises} />
           </Tabs.TabPane>
           <Tabs.TabPane tab="Mujer" key="FEMALE">
             <RoutineTabs
+              gender="FEMALE"
               form={femaleRoutinesForm}
               exercises={state.exercises} />
           </Tabs.TabPane>

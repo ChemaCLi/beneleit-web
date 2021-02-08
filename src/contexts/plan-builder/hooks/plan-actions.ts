@@ -16,7 +16,7 @@ export function usePlanActions(
   };
 
   const saveChanges = async (plan: Partial<Plan>) => {
-    await savePlanBasicData(plan);
+    // await savePlanBasicData(plan);
     console.log({ plan });
   };
 

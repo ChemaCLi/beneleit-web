@@ -18,14 +18,21 @@ export function SessionItem(props: { session: Session, onChange: (session: Sessi
   };
 
   const onRoutinesModalSave = (routines: Routine[]) => {
-    console.log(routines);
+    setSession(updatedSession => {
+      const session = (updatedSession || {}) as Session;
+      session.routines = routines;
+
+      props.onChange && props.onChange(session);
+
+      return updatedSession;
+    });
   };
 
   setSaveCallback && setSaveCallback(onRoutinesModalSave);
 
   useEffect(() => {
     setSession(props.session);
-  }, []);
+  }, [props.session]);
 
   return (
     <Card

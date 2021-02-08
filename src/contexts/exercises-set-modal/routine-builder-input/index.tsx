@@ -3,15 +3,16 @@ import { Button, Space, List } from "antd";
 import * as uid from "uuid";
 import { PlusCircleOutlined } from "@ant-design/icons";
 import { RoutineItem } from "./routine-item";
-import { BlockType, Exercise, ExerciseItem } from "@/types";
+import { BlockType, Exercise, ExerciseItem, Routine, RoutineType } from "@/types";
 
 type RoutineExerciseItem =  ExerciseItem & { type: BlockType }
 
 export function RoutineBuilderInput({
   onChange,
   value,
-  exercises
-}: {  onChange?: any, value?: any, exercises: Exercise[] }) {
+  exercises,
+  routineType
+}: {  onChange?: any, value?: any, exercises: Exercise[], routineType: RoutineType }) {
   const [state, setState] = useState<{
     routineItems:  RoutineExerciseItem[]
   }>({
@@ -20,8 +21,10 @@ export function RoutineBuilderInput({
 
   const onAddItem = (type: BlockType) => {
     setState(prevState => {
-      prevState.routineItems.push({ id: uid.v4(), type });
-      onChange && onChange({ id: "hello you" })
+      const newRoutine: Routine = { id: uid.v4(), type: routineType };
+      prevState.routineItems.push({ ...newRoutine, type: type });
+      onChange && onChange(newRoutine);
+
       return {
         ...prevState,
         routineItems: prevState.routineItems
