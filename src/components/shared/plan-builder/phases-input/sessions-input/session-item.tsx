@@ -37,6 +37,7 @@ export function SessionItem(props: { session: Session, onChange: (session: Sessi
     <ExercisesSetModalProvider>
       <ExercisesSetModalContext.Consumer>
         {({ setSaveCallback, openModal }) => {
+          // must set before render process finish
           setSaveCallback && setSaveCallback(onRoutinesModalSave);
 
           return (
