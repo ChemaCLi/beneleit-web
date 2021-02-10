@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Button, Card, Space, Typography } from "antd";
 import { DownOutlined, EditOutlined, ThunderboltOutlined, UpOutlined, DeleteOutlined } from "@ant-design/icons";
 import { ExercisesSetModalContext, ExercisesSetModalProvider } from "@/contexts";
@@ -7,12 +7,6 @@ import { Routine, Session } from "@/types";
 
 export function SessionItem(props: { session: Session, onChange: (session: Session) => any, idx: number }) {
   const [session, setSession] = useState<Session | undefined>(undefined);
-/*
-  const {
-    openModal: openExercisesSetModal,
-    setSaveCallback
-  } = useContext(ExercisesSetModalContext);
-*/
   const onRemoveSession = () => {
 
   };
@@ -34,9 +28,9 @@ export function SessionItem(props: { session: Session, onChange: (session: Sessi
     setSession(props.session);
   }, [props.session]);
 
-  const onEditSessionRoutines = (setSaveCallback: any, openModal: any) => {
+  const onEditSessionRoutines = (openModal?: (routines: Routine[]) => any) => {
     console.log("lets pass the session routines", session?.routines)
-    openModal && openModal(session?.routines)
+    openModal && openModal(session?.routines || [])
   }
 
   return (
@@ -69,7 +63,7 @@ export function SessionItem(props: { session: Session, onChange: (session: Sessi
                     width: "100%"
                   }}>
                   <Button
-                    onClick={() => onEditSessionRoutines(setSaveCallback, openModal)}
+                    onClick={() => onEditSessionRoutines(openModal)}
                     type="text"
                     icon={<EditOutlined />}>
                     Editar
