@@ -8,7 +8,7 @@ interface ExerciseModalContextValue {
   isOpen?: boolean;
   onCancel?: () => any;
   closeModal?: () => any;
-  onSave?: (...args: any) => Routine[];
+  onSave?: (routines: Routine[]) => Routine[];
   femaleRoutines?: Routine[];
   maleRoutines?: Routine[];
   setSaveCallback?: (callback: (routines: Routine[]) => any) => any;
