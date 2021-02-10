@@ -1,10 +1,32 @@
-import React from "react";
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useEffect } from "react";
 import { Form, Tabs } from "antd";
+import * as uid from "uuid";
 import { RoutineBuilderInput } from "../routine-builder-input";
 import { Exercise, GenderType, Routine } from "@/types";
 
-export function RoutinesInput(props: { onChange?: any, value?: any, exercises: Exercise[], gender: GenderType }) {  
+export function RoutinesInput(props: {
+  onChange?: any,
+  value?: Routine[],
+  exercises: Exercise[],
+  gender: GenderType
+}) {  
   const [form] = Form.useForm();
+
+  useEffect(() => {
+    const gymRoutine = props.value?.find(routine => routine?.type === "GYM")
+      || { id: uid.v4(), type: "GYM", gender: props.gender };
+    const functionalRoutine = props.value?.find(routine => routine?.type === "FUNCTIONAL")
+      || { id: uid.v4(), type: "FUNCTIONAL", gender: props.gender };
+    const homeRoutine = props.value?.find(routine => routine?.type === "HOME")
+      || { id: uid.v4(), type: "HOME", gender: props.gender };
+
+    form.setFieldsValue({
+      gymRoutine,
+      functionalRoutine,
+      homeRoutine
+    });
+  }, []);
 
   const onFormValuesChange = (changedValues: any, allValues: any) => {
     let routines: Routine[] = [];
@@ -24,7 +46,6 @@ export function RoutinesInput(props: { onChange?: any, value?: any, exercises: E
     });
 
     props.onChange && props.onChange(routines);
-    // console.log(routines);
   };
 
   return (
@@ -35,17 +56,23 @@ export function RoutinesInput(props: { onChange?: any, value?: any, exercises: E
       <Tabs tabPosition="top">
         <Tabs.TabPane tab="Rutina para Gym" key="GYM">
           <Form.Item name="gymRoutine">
-            <RoutineBuilderInput exercises={props.exercises} routineType="GYM" />
+            <RoutineBuilderInput
+              exercises={props.exercises}
+              routineType="GYM" />
           </Form.Item>
         </Tabs.TabPane>
         <Tabs.TabPane tab="Rutina Funcional" key="FUNCTIONAL">
           <Form.Item name="functionalRoutine">
-            <RoutineBuilderInput exercises={props.exercises} routineType="FUNCTIONAL" />
+            <RoutineBuilderInput
+              exercises={props.exercises}
+              routineType="FUNCTIONAL" />
           </Form.Item>
         </Tabs.TabPane>
         <Tabs.TabPane tab="Rutina en Casa" key="HOME">
           <Form.Item name="homeRoutine">
-            <RoutineBuilderInput exercises={props.exercises} routineType="HOME" />
+            <RoutineBuilderInput
+              exercises={props.exercises}
+              routineType="HOME" />
           </Form.Item>
         </Tabs.TabPane>
       </Tabs>
