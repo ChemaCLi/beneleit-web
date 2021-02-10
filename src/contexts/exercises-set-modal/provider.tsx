@@ -51,24 +51,27 @@ export function ExercisesSetModalProvider({ children, onRefetch }: any) {
     closeModal();
   };
 
-  const onSave = (femaleRoutines?: Routine[], maleRoutines?: Routine[]) => {
-    const routines = (femaleRoutines || [])
-      ?.concat(maleRoutines || []);
- 
+  /**
+   * Pass all the routines of the session to the saveCallback
+   * @param routines Male and female routines (gym, functional, and home)
+   */
+  const onSave = (routines?: Routine[]) => {
+    routines = routines ?? []; // prevent falsy values
+
     try {
       updateState({ loading: true });
-
       closeModal && closeModal();
   
-      updateState({ loading: false });
       saveCallback && saveCallback(routines || []);
 
-      message.info("Configuración actualizada. No olvides guardar los cambios.");
+      message.info("Sesión actualizada. No olvides guardar los cambios.");
+
       onRefetch && onRefetch();
     } catch (e) {
       console.error(e);
       message.error("Ocurrió un error");
     } finally {
+      updateState({ loading: false });
       return routines;
     }
   };
