@@ -4,7 +4,6 @@ import { Breadcrumb, Button, Form } from "antd";
 import { useParams } from 'react-router-dom'
 import { Link } from "react-router-dom";
 import { PanelLayout, Section, PlanBuilder } from "@/components/shared";
-import { ExercisesSetModalProvider} from "@/contexts";
 import { PlanBuilderContext, PlanBuilderProvider } from "@/contexts/plan-builder";
 import * as services from "@/services";
 import { Plan } from "@/types";
@@ -59,9 +58,7 @@ export default function PlanDetailsPage() {
                 type="primary">
                 Guardar
               </Button>}>
-              <ExercisesSetModalProvider>
-                <PlanBuilder form={form} plan={plan} />
-              </ExercisesSetModalProvider>
+              <PlanBuilder form={form} plan={plan} />
             </Section>
           </PanelLayout>);
         }}
