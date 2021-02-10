@@ -51,10 +51,12 @@ export function ExerciseModal() {
       await femaleRoutinesForm.validateFields();
       await maleRoutinesForm.validateFields();
 
-      let femaleRoutines = femaleRoutinesForm.getFieldValue("routines");
-      let maleRoutiness = maleRoutinesForm.getFieldValue("routines");
-  
-      onSave && await onSave(femaleRoutines, maleRoutiness);
+      let fRoutines: Routine[] = femaleRoutinesForm.getFieldValue("routines") || femaleRoutines;
+      let mRoutines: Routine[] = maleRoutinesForm.getFieldValue("routines") || maleRoutinesForm;
+
+      const sessionRoutines = fRoutines.concat(mRoutines)
+
+      onSave && onSave(sessionRoutines);
     } catch (e) {
       console.error(e);
     } finally {
