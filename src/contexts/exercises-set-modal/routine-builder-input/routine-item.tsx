@@ -7,12 +7,14 @@ import {
   DownOutlined,
   UpOutlined
 } from "@ant-design/icons";
-import { BlockType, Exercise } from "@/types";
+import { Exercise, ExerciseItem } from "@/types";
+import { RoutineExerciseItemType } from  "./index";
 
 export function RoutineItem(
-  { type, exercises }: {
-    type: BlockType
-    exercises: Exercise[]
+  { exercises, onChange, item }: {
+    item: RoutineExerciseItemType,
+    exercises: Exercise[],
+    onChange: (routineExerciseItem: RoutineExerciseItemType) => any
   }) {
 
   const initials = {
@@ -27,18 +29,27 @@ export function RoutineItem(
     REST: "#87d068"
   }
 
+  const onExerciseFieldChange = (exerciseItem: ExerciseItem) => {
+    console.log("exercise-field => ", exerciseItem)
+    onChange && onChange({ ...exerciseItem, type: item.type });
+  };
+
   return (
     <List.Item>
       <Row gutter={16} align="middle" style={{ width: "100%" }}>
         <Col span={2}>
           <Avatar
-            style={{ backgroundColor: typeColors[type] }}
+            style={{ backgroundColor: typeColors[item.type] }}
             size="large">
-            {initials[type]}
+            {initials[item.type]}
           </Avatar>
         </Col>
         <Col span={18}>
-          <ExerciseField type={type} exercises={exercises} />
+          <ExerciseField
+            value={item}
+            onChange={onExerciseFieldChange}
+            type={item.type}
+            exercises={exercises} />
         </Col>
         <Col span={4}>
           <Button type="dashed" icon={<DeleteOutlined />}></Button>
