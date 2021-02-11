@@ -31,7 +31,7 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
     const updatedItem = {
       ...exerciseItem,
       ...values,
-      exerciseRef: { id: values?.exercise }
+      exerciseRef: { id: values?.exercise || "" }
     };
 
     delete updatedItem.exercise;
