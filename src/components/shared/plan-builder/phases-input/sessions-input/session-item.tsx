@@ -12,16 +12,12 @@ export function SessionItem(props: { session: Session, onChange: (session: Sessi
   };
 
   const onRoutinesModalSave = (routines: Routine[]) => {
-    console.log({ modalValue: routines });
-
     setSession(updatedSession => {
       const session = (updatedSession || {}) as Session;
       session.routines = routines;
 
       return session;
     });
-
-    // props.onChange && props.onChange(session);
   };
 
   useEffect(() => {
@@ -29,7 +25,6 @@ export function SessionItem(props: { session: Session, onChange: (session: Sessi
   }, [props.session]);
 
   const onEditSessionRoutines = (openModal?: (routines: Routine[]) => any) => {
-    console.log("lets pass the session routines", session?.routines)
     openModal && openModal(session?.routines || [])
   }
 
