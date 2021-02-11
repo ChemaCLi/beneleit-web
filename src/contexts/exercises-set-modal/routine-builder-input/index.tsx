@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState } from "react";
 import { Button, Space, List } from "antd";
 import * as uid from "uuid";
@@ -21,8 +22,6 @@ export function RoutineBuilderInput({
   }, [value]);
 
   useEffect(() => {
-    console.log("routine-builder-input: items updated => ", items);
-    console.log("routine-builder-input: we should convert these items into blocks to update the routine blocks")
     const blocks = convertItemsIntoBlocks(items);
 
     const routineCopy = routine;
@@ -36,7 +35,6 @@ export function RoutineBuilderInput({
   }, [items]);
 
   const onAddItem = (type: BlockType) => {
-    console.log("onAddItem fired => ", type)
     setItems(items => {
       const updatedItems = Array.from(items);
       updatedItems.push({ id: uid.v4(), type });
@@ -46,13 +44,7 @@ export function RoutineBuilderInput({
   };
 
   const convertItemsIntoBlocks = (items: RoutineExerciseItemType[]) => {
-    // TODO: Implement conversion
-    //let blocks: Block[] = [];
-
-    console.log("ITEMS::::::::::: ", items);
-
     let blocks = items.reduce((blocks: Block[], item) => {
-      console.log("ITEM ::::::::::::", item);
       const lastBlocksIndex = blocks.length > 0 ? blocks.length - 1 : 0;
       const lastBlock = blocks[lastBlocksIndex];
       
@@ -60,7 +52,6 @@ export function RoutineBuilderInput({
       delete (newExerciseItem as any).type;
 
       if (item.type !== lastBlock?.type) {
-        // push new block and and push exercise item to it
         const newBlock: Block = {
           id: uid.v4(),
           type: item.type,
@@ -71,15 +62,12 @@ export function RoutineBuilderInput({
       } else {
         lastBlock.exercises?.push(newExerciseItem)
         blocks.splice(lastBlocksIndex, 1, lastBlock)
-        // push exercise item to the last block
       }
 
       return blocks;
     }, []);
 
     return blocks;
-
-    // return [] as Block[];
   };
 
   const onItemChange = (routineExerciseItem: RoutineExerciseItemType) => {
@@ -94,8 +82,6 @@ export function RoutineBuilderInput({
 
       return updatedItems;
     });
-
-    console.log("routine-item => ", routineExerciseItem);
   };
 
   return (
