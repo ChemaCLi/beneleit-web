@@ -17,13 +17,10 @@ export function usePlanActions(
 
   const saveChanges = async (plan: Partial<Plan>) => {
     console.log({ plan });
-    // return await savePlanBasicData(plan);
+    return await savePlan(plan);
   };
 
-  const savePlanBasicData = async (plan:  Partial<Plan>) => {
-    // const { name, tinyDescription, description, coverUrl, id } = plan;
-    // const dataToSave = { name, tinyDescription, description, coverUrl, id };
-
+  const savePlan = async (plan:  Partial<Plan>) => {
     const dismissLoader = message.loading("Guardando el plan...")
 
     try {
@@ -31,7 +28,8 @@ export function usePlanActions(
       message.success("Datos guardados.");
       return result;
     } catch (error) {
-      message.error("No se pudieron guardar los datos básicos.");
+      console.error(error);
+      message.error("No se pudieron guardar los datos del plan.");
     } finally {
       dismissLoader();
     }
