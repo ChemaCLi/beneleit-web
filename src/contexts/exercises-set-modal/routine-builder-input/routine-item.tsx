@@ -30,7 +30,6 @@ export function RoutineItem(
   }
 
   const onExerciseFieldChange = (exerciseItem: ExerciseItem) => {
-    console.log("exercise-field => ", exerciseItem)
     onChange && onChange({ ...exerciseItem, type: item.type });
   };
 

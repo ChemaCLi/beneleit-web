@@ -14,7 +14,6 @@ export function RoutinesInput(props: {
   const [form] = Form.useForm();
 
   useEffect(() => {
-    console.log("performing the effect of the male routine input");
     const gymRoutine = props.value?.find(routine => routine?.type === "GYM")
       || { id: uid.v4(), type: "GYM", gender: props.gender };
     const functionalRoutine = props.value?.find(routine => routine?.type === "FUNCTIONAL")
@@ -46,7 +45,6 @@ export function RoutinesInput(props: {
       return routine;
     });
 
-    console.log("routines-input => ", allValues);
     props.onChange && props.onChange(routines);
   };
 
