@@ -32,12 +32,12 @@ export function PanelLayout(
             mode="inline">
             <Menu.Item key="exercises" icon={<PieChartOutlined />}>
               <Link to="/exercises">
-                <a>Ejercicios</a>
+                Ejercicios
               </Link>
             </Menu.Item>
             <Menu.Item key="plans" icon={<DesktopOutlined />}>
               <Link to="/plans">
-                <a>Planes</a>
+                Planes
               </Link>
             </Menu.Item>
             <SubMenu key="admin" icon={<UserOutlined />} title="Admin">

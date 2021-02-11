@@ -1,44 +1,22 @@
 import React from "react";
-import { Form, Tabs} from "antd";
-import  { RoutineBuilderInput } from "../routine-builder-input";
-import { Exercise } from "@/types";
+import { Form} from "antd";
+import { Exercise, GenderType } from "@/types";
+import { RoutinesInput } from "./routines-input";
 
 export function RoutineTabs({
   form,
-  exercises
-}: { form: any, exercises: Exercise[] }) {
+  exercises,
+  gender
+}: { form: any, exercises: Exercise[], gender: GenderType}) {
   return (
-    <Tabs tabPosition="top">
-      <Tabs.TabPane tab="Rutina para Gym" key="GYM">
-        <Form
-          name="the-parent-form"
-          form={form}
-          layout="vertical">
-          <Form.Item>
-            <RoutineBuilderInput exercises={exercises} />
-          </Form.Item>
-        </Form>
-      </Tabs.TabPane>
-      <Tabs.TabPane tab="Rutina Funcional" key="FUNCTIONAL">
-        <Form
-          name="the-parent-form"
-          form={form}
-          layout="vertical">
-          <Form.Item>
-            <RoutineBuilderInput exercises={exercises} />
-          </Form.Item>
-        </Form>
-      </Tabs.TabPane>
-      <Tabs.TabPane tab="Rutina en Casa" key="HOME">
-        <Form
-          name="the-parent-form"
-          form={form}
-          layout="vertical">
-          <Form.Item>
-            <RoutineBuilderInput exercises={exercises} />
-          </Form.Item>
-        </Form>
-      </Tabs.TabPane>
-    </Tabs>
+    <Form
+      form={form}
+      layout="vertical">
+      <Form.Item name="routines">
+        <RoutinesInput gender={gender} exercises={exercises} />
+      </Form.Item>
+    </Form>
   );
 }
+
+

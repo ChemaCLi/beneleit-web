@@ -12,12 +12,10 @@ export function Extras({ onFilter }: { onFilter?: any }) {
 
   return (
     <Space style={{ overflow: "auto" }}>
-      <Link to="/plans/09">
-        <a>
-          <Button type="primary">
-            Nuevo
-          </Button>
-        </a>
+      <Link to="/plans/new">
+        <Button type="primary">
+          Nuevo
+        </Button>
       </Link>
       <Select placeholder="Nivel" style={{ width: "150px" }} />
       <Select placeholder="Tipo" style={{ width: "150px" }} />

@@ -1,4 +1,4 @@
-import React, { useContext, useCallback } from "react";
+import React, { useContext, useCallback, useState, useEffect } from "react";
 import { BlockType, Exercise, ExerciseItem } from "@/types";
 import { Button, Col, Form, Input, Row, Select } from "antd";
 import { PlusOutlined } from '@ant-design/icons';
@@ -6,7 +6,7 @@ import { ExerciseModalContext } from "@/contexts";
 import { unitTypes } from "@/utils/select-options";
 
 export function ExerciseField({ exercises = [], onChange, value, type }: {
-  onChange?: any,
+  onChange?: (item: ExerciseItem) => any,
   value?: ExerciseItem,
   exercises: Exercise[],
   type: BlockType
@@ -14,21 +14,43 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
   const { openModal } = useContext(ExerciseModalContext);
   const [form] = Form.useForm();
 
+  const [exerciseItem, setExerciseItem] = useState<ExerciseItem | undefined>(undefined);
+
+  useEffect(() => {
+    setExerciseItem(value);
+  }, [value]);
+
   const exerciseOptions = exercises.map(
     useCallback(exercise => ({
       label: exercise?.name,
       value: exercise?.id
     } as { label: string, value: string }),
-  [exercises]));
+  []));
+
+  const onFormValuesChange = (_: any, values: any) => {
+    const updatedItem = {
+      ...exerciseItem,
+      ...values,
+      exerciseRef: { id: values?.exercise || "" }
+    };
+
+    delete updatedItem.exercise;
+
+    setExerciseItem(updatedItem);
+    onChange && onChange(updatedItem);
+  };
 
   return (
-    <Form name="another-form" form={form}>
+    <Form
+      onValuesChange={onFormValuesChange}
+      name="another-form"
+      form={form}>
       <Row gutter={16} align="middle" style={{ width: "100%" }}>
         { type === "REST" ?
           <Col span={24}>
             <Form.Item
               style={{ margin: "0px" }}
-              name="quantity"
+              name="units"
               rules={[{ required: true }]}>
               <Input
                 addonAfter={"segundos"}
@@ -68,7 +90,7 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
             <Col span={6}>
               <Form.Item
                 style={{ margin: "0px" }}
-                name="repetitionsType"
+                name="unitsType"
                 rules={[{ required: true }]}>
                 <Select
                   allowClear
@@ -79,7 +101,7 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
             <Col span={6}>
               <Form.Item
                 style={{ margin: "0px" }}
-                name="quantity"
+                name="units"
                 rules={[{ required: true }]}>
                 <Input type="number" placeholder="Cantidad" />
               </Form.Item>

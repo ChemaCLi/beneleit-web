@@ -1,11 +1,15 @@
-import React, { useEffect } from "react";
-import { Breadcrumb, Button } from "antd";
+import React, { useEffect, useState } from "react";
+import { Breadcrumb, Button, Form } from "antd";
 import { PanelLayout, Section, PlanBuilder } from "@/components/shared";
 import { ExercisesSetModalProvider} from "@/contexts";
-import { Link } from "react-router-dom";
-import { PlanBuilderProvider } from "@/contexts/plan-builder";
+import { Link, useHistory } from "react-router-dom";
+import { PlanBuilderContext, PlanBuilderProvider } from "@/contexts/plan-builder";
+import { Plan } from "@/types";
 
 export default function NewPlanPage() {
+  const [plan, setPlan] =  useState<Plan | undefined>(undefined);
+  const history = useHistory();
+
   useEffect(() => {
     // loadPlanData();
   }, []);
@@ -15,28 +19,52 @@ export default function NewPlanPage() {
   //   console.log({ data });
   // };
 
+  const [form] = Form.useForm();
+
+  const onSave = async (saveChanges?: (plan: Plan) => any) => {
+    const updatedPlanData = form.getFieldsValue();
+
+    if (saveChanges) {
+      const plan: Plan | undefined = await saveChanges(updatedPlanData);
+      console.log(plan)
+
+      if (plan?.id) {
+        history.push(`/plans/${plan.id}`)
+      }
+    }
+  };
+
   return (
-    <PanelLayout
-      selectedKeys={["plans"]}
-      breadcrumbs={
-        <Breadcrumb style={{ margin: '16px 0' }}>
-          <Breadcrumb.Item>
-            <Link to="/plans">
-              <a>Planes</a>
-            </Link>
-          </Breadcrumb.Item>
-          <Breadcrumb.Item>Nuevo</Breadcrumb.Item>
-        </Breadcrumb>
-      }>
-      <Section
-        title="Plan"
-        extra={<Button type="primary">Guardar</Button>}>
-        <ExercisesSetModalProvider>
-          <PlanBuilderProvider>
-            <PlanBuilder planId={"a"} />
-          </PlanBuilderProvider>
-        </ExercisesSetModalProvider>
-      </Section>
-    </PanelLayout>
+    <PlanBuilderProvider>
+      <PlanBuilderContext.Consumer>
+        {({ actions }) => {
+          return (
+            <PanelLayout
+              selectedKeys={["plans"]}
+              breadcrumbs={
+                <Breadcrumb style={{ margin: '16px 0' }}>
+                  <Breadcrumb.Item>
+                    <Link to="/plans">
+                      Planes
+                    </Link>
+                  </Breadcrumb.Item>
+                  <Breadcrumb.Item>Nuevo</Breadcrumb.Item>
+                </Breadcrumb>
+              }>
+              <Section
+                title="Plan"
+                extra={<Button
+                  onClick={() => onSave(actions?.saveChanges)}
+                  type="primary">Guardar</Button>}>
+                <ExercisesSetModalProvider>
+                    <PlanBuilder form={form} />
+                </ExercisesSetModalProvider>
+              </Section>
+            </PanelLayout>
+
+          );
+        }}
+      </PlanBuilderContext.Consumer>
+    </PlanBuilderProvider>
   );
 }

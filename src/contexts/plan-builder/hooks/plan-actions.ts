@@ -1,5 +1,7 @@
 import { Plan } from "@/types";
+import * as services from "@/services";
 import { PlanBuilderProviderState } from "../types";
+import { message } from "antd";
 
 export function usePlanActions(
   setState: React.Dispatch<React.SetStateAction<any>>
@@ -13,10 +15,24 @@ export function usePlanActions(
     });
   };
 
-  const saveChanges = () => {
-    console.log("Lets save the plan data to the db...");
-    console.log("This method should be able to create or\
-      update regard the received data");
+  const saveChanges = async (plan: Partial<Plan>) => {
+    console.log({ plan });
+    return await savePlan(plan);
+  };
+
+  const savePlan = async (plan:  Partial<Plan>) => {
+    const dismissLoader = message.loading("Guardando el plan...")
+
+    try {
+      const result = await services.plans.upsert(plan);
+      message.success("Datos guardados.");
+      return result;
+    } catch (error) {
+      console.error(error);
+      message.error("No se pudieron guardar los datos del plan.");
+    } finally {
+      dismissLoader();
+    }
   };
 
   return {

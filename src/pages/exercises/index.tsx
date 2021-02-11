@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Breadcrumb, Table, Tag, Space } from "antd";
+import { Breadcrumb, Table, Tag, Space, Button } from "antd";
 import { PanelLayout, Section } from "@/components/shared";
 import { Extras } from "@/components/exercises";
 import { Exercise } from "@/types";
@@ -21,6 +21,7 @@ export default function ExercisesPage() {
 
   useEffect(() => {
     getExercises();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const getExercises = async (filterString?: string) => {
@@ -31,7 +32,7 @@ export default function ExercisesPage() {
     updateState({
       exercises,
       loading: false
-    })
+    });
   };
 
   const onFilter = (filterString?: string) => {
@@ -51,6 +52,7 @@ export default function ExercisesPage() {
           {({ openModal }) => (
             <Section extra={<Extras onFilter={onFilter} />}>
               <Table
+                rowKey={exercise => exercise.id}
                 dataSource={state.exercises}
                 loading={state.loading}>
                 <Table.Column
@@ -83,14 +85,17 @@ export default function ExercisesPage() {
                   render={(id) => {
                     return (
                     <Space size="middle">
-                      <a onClick={() => openModal && openModal({ id }) }>
+                      <Button
+                        type="link"
+                        onClick={() => openModal && openModal({ id }) }>
                         Editar
-                      </a>
-                      <a
+                      </Button>
+                      <Button
+                        type="link"
                         style={{ color: "#b00" }}
                         onClick={() => openModal && openModal({ id }) }>
                         Eliminar
-                      </a>
+                      </Button>
                     </Space>);
                   }} />
               </Table>

@@ -5,7 +5,7 @@ export interface PlanBuilderContextType {
   plan?: Partial<Plan>;
   actions?: {
     // plan actions
-    saveChanges: any;
+    saveChanges: (plan: Plan) => any;
     updatePlan: any;
     // phase actions
     addPhase: any;
