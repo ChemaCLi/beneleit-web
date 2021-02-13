@@ -52,7 +52,7 @@ export default function NewPlanPage() {
               <Section
                 title="Crear nuevo plan"
                 extra={<Button
-                  disabled={loading}
+                  loading={loading}
                   icon={<SaveOutlined />}
                   onClick={() => onSave(actions?.saveChanges)}
                   type="primary">Guardar nuevo plan</Button>}>
@@ -62,7 +62,7 @@ export default function NewPlanPage() {
                 <div
                   style={{ width: "100%", textAlign: "right" }}>
                   <Button
-                    disabled={loading}
+                    loading={loading}
                     icon={<SaveOutlined />}
                     onClick={() => onSave(actions?.saveChanges)}
                     type="primary">

@@ -13,6 +13,7 @@ export default function PlanDetailsPage() {
   const params = useParams() as any;
   const [plan, setPlan] =  useState<Plan | undefined>(undefined);
   const [loading, setLoading] = useState<boolean>(false);
+  const [busy, setBusy] = useState<boolean>(false);
 
   const [form] = Form.useForm();
 
@@ -20,31 +21,32 @@ export default function PlanDetailsPage() {
     loadPlanData();
   }, []);
 
-  // const storePlan = (plan: Plan) => {
-  //   localStorage.setItem("plan", JSON.stringify(plan));
-  // };
-
-  // const getStoredPlan = () => {
-  //   const planData = localStorage.getItem("plan");
-  //   return planData ? JSON.parse(planData) as Plan : null;
-  // };
-
   const loadPlanData = async () => {
     setLoading(true);
-    // const storedPlan = getStoredPlan();
-    const planData = await services.plans.getPlanData(params?.id);
-    // planData && storePlan(planData);
 
-    setPlan(planData as any);
-
-    setLoading(false);
+    try {
+      const planData = await services.plans.getPlanData(params?.id);
+      setPlan(planData as any);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const onSave = (saveChanges?: (plan: Plan) => any) => {
-    const updatedPlanData = form.getFieldsValue();
-    updatedPlanData.id = plan?.id;
+  const onSave = async (saveChanges?: (plan: Plan) => any) => {
+    setBusy(true);
 
-    saveChanges && saveChanges(updatedPlanData)
+    try {
+      const updatedPlanData = form.getFieldsValue();
+      updatedPlanData.id = plan?.id;
+  
+      saveChanges && await saveChanges(updatedPlanData)
+    } catch(error) {
+      console.error(error);
+    } finally {
+      setBusy(false);
+    }    
   };
 
   return (
@@ -70,12 +72,15 @@ export default function PlanDetailsPage() {
               extra={
                 <Visibility visible={!!plan?.id}>
                   <Button
+                    loading={busy}
+                    style={{ marginRight: "12px" }}
                     icon={<SaveOutlined />}
                     onClick={() => onSave(actions?.saveChanges)}
                     type="primary">
                     Guardar cambios
                   </Button>
                   <Button
+                    disabled={busy}
                     icon={<DeleteOutlined />}
                     onClick={() => onSave(actions?.saveChanges)}
                     color="red">
@@ -83,6 +88,25 @@ export default function PlanDetailsPage() {
                   </Button>
                 </Visibility>}>
               <PlanBuilder form={form} plan={plan} />
+              <div style={{ width: "100%", textAlign: "right" }}>
+                <Visibility visible={!!plan?.id}>
+                  <Button
+                    loading={busy}
+                    style={{ marginRight: "12px" }}
+                    icon={<SaveOutlined />}
+                    onClick={() => onSave(actions?.saveChanges)}
+                    type="primary">
+                    Guardar cambios
+                  </Button>
+                  <Button
+                    disabled={busy}
+                    icon={<DeleteOutlined />}
+                    onClick={() => onSave(actions?.saveChanges)}
+                    color="red">
+                    Eliminar
+                  </Button>
+                </Visibility>
+              </div>
             </Section>
           </PanelLayout>);
         }}
