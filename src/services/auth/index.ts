@@ -22,7 +22,7 @@ export async function signUpWithEmailAndPassword(
 ) {
   try {
     if (!email || !password)
-      throw "Error: invalid email or password";
+      throw new Error("Error: invalid email or password");
 
     return await firebase
       .auth()
