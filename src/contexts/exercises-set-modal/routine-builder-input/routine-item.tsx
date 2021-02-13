@@ -11,10 +11,13 @@ import { Exercise, ExerciseItem } from "@/types";
 import { RoutineExerciseItemType } from  "./index";
 
 export function RoutineItem(
-  { exercises, onChange, item }: {
+  { exercises, onChange, item, ...props }: {
     item: RoutineExerciseItemType,
     exercises: Exercise[],
-    onChange: (routineExerciseItem: RoutineExerciseItemType) => any
+    onChange: (routineExerciseItem: RoutineExerciseItemType) => any,
+    remove: any,
+    moveUp: any,
+    moveDown: any
   }) {
 
   const initials = {
@@ -52,9 +55,21 @@ export function RoutineItem(
         </Col>
         <Col span={4}>
           <Space direction="horizontal" size="small">
-            <Button type="dashed" icon={<UpOutlined />}></Button>
-            <Button type="dashed" icon={<DownOutlined />}></Button>
-            <Button type="dashed" icon={<DeleteOutlined />}></Button>
+            <Button
+              onClick={props.moveUp}
+              type="dashed"
+              icon={<UpOutlined />}>
+            </Button>
+            <Button
+              onClick={props.moveDown}
+              type="dashed"
+              icon={<DownOutlined />}>
+            </Button>
+            <Button
+              onClick={props.remove}
+              type="dashed"
+              icon={<DeleteOutlined />}>
+            </Button>
           </Space>
         </Col>
       </Row>
