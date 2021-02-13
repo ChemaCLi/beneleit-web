@@ -5,11 +5,15 @@ import { DownOutlined, EyeOutlined, ThunderboltOutlined, UpOutlined, DeleteOutli
 import { ExercisesSetModalContext, ExercisesSetModalProvider } from "@/contexts";
 import { Routine, Session } from "@/types";
 
-export function SessionItem(props: { session: Session, onChange: (session: Session) => any, idx: number }) {
+export function SessionItem(props: {
+  session: Session,
+  onChange: (session: Session) => any,
+  idx: number,
+  moveUp: any,
+  moveDown: any,
+  removeItem: any
+}) {
   const [session, setSession] = useState<Session | undefined>(undefined);
-  const onRemoveSession = () => {
-
-  };
 
   const onRoutinesModalSave = (routines: Routine[]) => {
     setSession(updatedSession => {
@@ -63,11 +67,19 @@ export function SessionItem(props: { session: Session, onChange: (session: Sessi
                     type="dashed"
                     icon={<EyeOutlined />}>
                   </Button>
-                  <Button type="dashed" icon={<UpOutlined />}></Button>
-                  <Button type="dashed" icon={<DownOutlined />}></Button>
+                  <Button
+                    onClick={props.moveUp}
+                    type="dashed"
+                    icon={<UpOutlined />}>
+                  </Button>
+                  <Button
+                    onClick={props.moveDown}
+                    type="dashed"
+                    icon={<DownOutlined />}>
+                  </Button>
                   <Button
                     type="dashed"
-                    onChange={onRemoveSession}
+                    onClick={props.removeItem}
                     icon={<DeleteOutlined />}>
                   </Button>
                 </Space>
