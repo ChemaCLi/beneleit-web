@@ -27,7 +27,9 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
     } as { label: string, value: string }),
   []));
 
-  const onFormValuesChange = (_: any, values: any) => {
+  const onFormFieldsBlur =  async () => {
+    const values = form.getFieldsValue();
+
     const updatedItem = {
       ...exerciseItem,
       ...values,
@@ -42,7 +44,6 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
 
   return (
     <Form
-      onValuesChange={onFormValuesChange}
       name="another-form"
       form={form}>
       <Row gutter={16} align="middle" style={{ width: "100%" }}>
@@ -53,6 +54,7 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
               name="units"
               rules={[{ required: true }]}>
               <Input
+                onBlur={onFormFieldsBlur}
                 addonAfter={"segundos"}
                 type="number"
                 placeholder="Cantidad en segundos" />
@@ -66,6 +68,7 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
                 name="exercise"
                 rules={[{ required: true }]}>
                 <Select
+                  onBlur={onFormFieldsBlur}
                   showSearch
                   allowClear
                   optionFilterProp="label"
@@ -93,6 +96,7 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
                 name="unitsType"
                 rules={[{ required: true }]}>
                 <Select
+                  onBlur={onFormFieldsBlur}
                   allowClear
                   options={unitTypes}
                   placeholder="Tipo de repeticiones" />
@@ -103,7 +107,10 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
                 style={{ margin: "0px" }}
                 name="units"
                 rules={[{ required: true }]}>
-                <Input type="number" placeholder="Cantidad" />
+                <Input
+                  onBlur={onFormFieldsBlur}
+                  type="number"
+                  placeholder="Cantidad" />
               </Form.Item>
             </Col>
           </>
