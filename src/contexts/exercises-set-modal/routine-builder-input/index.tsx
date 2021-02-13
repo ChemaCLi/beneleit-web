@@ -1,10 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState } from "react";
-import { Button, Space, List } from "antd";
+import { Button, Space, List, message } from "antd";
 import * as uid from "uuid";
 import { PlusCircleOutlined } from "@ant-design/icons";
 import { RoutineItem } from "./routine-item";
 import { Block, BlockType, Exercise, ExerciseItem, Routine, RoutineType } from "@/types";
+import { arrayMove, purgeValues } from "@/utils";
 
 export type RoutineExerciseItemType =  ExerciseItem & { type?: BlockType }
 
@@ -64,7 +65,7 @@ export function RoutineBuilderInput({
     let blocks = items.reduce((blocks: Block[], item) => {
       const lastBlocksIndex = blocks.length > 0 ? blocks.length - 1 : 0;
       const lastBlock = blocks[lastBlocksIndex];
-      
+
       const newExerciseItem: ExerciseItem = { ...item };
       delete (newExerciseItem as any).type;
 
@@ -88,7 +89,7 @@ export function RoutineBuilderInput({
   };
 
   const handleOnRoutineChange = (updatedItems: RoutineExerciseItemType[]) => {
-    const blocks = convertItemsIntoBlocks(updatedItems);
+    const blocks = convertItemsIntoBlocks(purgeValues(updatedItems));
     const routineCopy = { ...routine } as Routine;
 
     if (routineCopy)
@@ -96,15 +97,42 @@ export function RoutineBuilderInput({
 
     setRoutine(routineCopy);
     onChange && onChange(routineCopy);
-  }
+  };
+
+  const moveItemUp = (idx: number) => {
+    const updatedItems = arrayMove(items, idx, idx - 1);
+    setItems(updatedItems);
+
+    handleOnRoutineChange(updatedItems);
+    message.info("El elemento ha sido reposicionado arriba 🔼");
+  };
+
+  const moveItemDown = (idx: number) => {
+    const updatedItems = arrayMove(items, idx, idx + 1);
+    setItems(updatedItems);
+
+    handleOnRoutineChange(updatedItems);
+    message.info("El elemento ha sido reposicionado abajo 🔽");
+  };
+
+  const removeItem = (idx: number) => {
+    const newItems = Array.from(items).filter((it, i) => i !== idx);
+
+    setItems(newItems);
+    handleOnRoutineChange(newItems);
+  };
 
   return (
     <div style={{ width: "100%" }}>
       <List
+        rowKey={item => item.id}
         locale={{ emptyText: "Esta rutina no tiene elementos" }}
         dataSource={items}
-        renderItem={(item) =>
+        renderItem={(item, idx) =>
           <RoutineItem
+            moveUp={() => moveItemUp(idx)}
+            moveDown={() => moveItemDown(idx)}
+            remove={() => removeItem(idx)}
             item={item}
             onChange={onItemChange}
             exercises={exercises} />
