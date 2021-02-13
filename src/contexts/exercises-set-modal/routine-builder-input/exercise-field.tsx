@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useContext, useCallback, useState, useEffect } from "react";
 import { BlockType, Exercise, ExerciseItem } from "@/types";
 import { Button, Col, Form, Input, Row, Select } from "antd";
@@ -21,7 +22,10 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
   }, [value]);
 
   useEffect(() => {
-    form.setFieldsValue(value);
+    form.setFieldsValue({
+      ...value,
+      exercise: value?.exerciseRef?.id
+    });
   }, []);
 
   const exerciseOptions = exercises.map(
