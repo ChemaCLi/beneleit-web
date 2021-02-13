@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState } from "react";
 import { Button, Space, List, message } from "antd";
+import { cloneDeep } from "lodash";
 import * as uid from "uuid";
 import { PlusCircleOutlined } from "@ant-design/icons";
 import { RoutineItem } from "./routine-item";
@@ -122,6 +123,18 @@ export function RoutineBuilderInput({
     handleOnRoutineChange(newItems);
   };
 
+  const copySelectedItemBelow = (item: RoutineExerciseItemType, idx: number) => {
+    item = cloneDeep(item);
+    item.id = uid.v4(); // use a different id for the copied item
+
+    const newItems = Array.from(items);
+    newItems.splice(idx + 1, 0, item);
+
+    setItems(newItems);
+    handleOnRoutineChange(newItems);
+    message.info("Elemento copiado debajo 📑");
+  };
+
   return (
     <div style={{ width: "100%" }}>
       <List
@@ -130,6 +143,7 @@ export function RoutineBuilderInput({
         dataSource={items}
         renderItem={(item, idx) =>
           <RoutineItem
+            copySelectedItemBelow={() => copySelectedItemBelow(item, idx)}
             moveUp={() => moveItemUp(idx)}
             moveDown={() => moveItemDown(idx)}
             remove={() => removeItem(idx)}

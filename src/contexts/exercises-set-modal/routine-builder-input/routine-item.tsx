@@ -5,7 +5,8 @@ import Avatar from "antd/lib/avatar/avatar";
 import {
   DeleteOutlined,
   DownOutlined,
-  UpOutlined
+  UpOutlined,
+  CopyOutlined,
 } from "@ant-design/icons";
 import { Exercise, ExerciseItem } from "@/types";
 import { RoutineExerciseItemType } from  "./index";
@@ -17,7 +18,8 @@ export function RoutineItem(
     onChange: (routineExerciseItem: RoutineExerciseItemType) => any,
     remove: any,
     moveUp: any,
-    moveDown: any
+    moveDown: any,
+    copySelectedItemBelow: any
   }) {
 
   const initials = {
@@ -46,14 +48,14 @@ export function RoutineItem(
             {item?.type && initials[item.type]}
           </Avatar>
         </Col>
-        <Col span={18}>
+        <Col span={17}>
           <ExerciseField
             value={item}
             onChange={onExerciseFieldChange}
             type={item.type}
             exercises={exercises} />
         </Col>
-        <Col span={4}>
+        <Col span={5}>
           <Space direction="horizontal" size="small">
             <Button
               onClick={props.moveUp}
@@ -64,6 +66,11 @@ export function RoutineItem(
               onClick={props.moveDown}
               type="dashed"
               icon={<DownOutlined />}>
+            </Button>
+            <Button
+              onClick={props.copySelectedItemBelow}
+              type="dashed"
+              icon={<CopyOutlined />}>
             </Button>
             <Button
               onClick={props.remove}
