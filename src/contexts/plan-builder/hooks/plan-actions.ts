@@ -25,7 +25,8 @@ export function usePlanActions(
 
     try {
       const result = await services.plans.upsert(plan);
-      message.success("Datos guardados.");
+
+      message.success("Datos guardados 👍");
       return result;
     } catch (error) {
       console.error(error);

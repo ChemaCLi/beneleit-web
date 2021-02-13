@@ -26,7 +26,7 @@ export default function NewPlanPage() {
 
     if (saveChanges) {
       const plan: Plan | undefined = await saveChanges(updatedPlanData);
-      console.log(plan)
+      // console.log(plan)
 
       if (plan?.id) {
         history.push(`/plans/${plan.id}`)
