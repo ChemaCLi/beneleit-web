@@ -20,6 +20,10 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
     setExerciseItem(value);
   }, [value]);
 
+  useEffect(() => {
+    form.setFieldsValue(value);
+  }, []);
+
   const exerciseOptions = exercises.map(
     useCallback(exercise => ({
       label: exercise?.name,
