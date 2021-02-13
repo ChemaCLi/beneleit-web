@@ -1,36 +1,34 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Breadcrumb, Button, Form } from "antd";
 import { PanelLayout, Section, PlanBuilder } from "@/components/shared";
 import { ExercisesSetModalProvider} from "@/contexts";
 import { Link, useHistory } from "react-router-dom";
 import { PlanBuilderContext, PlanBuilderProvider } from "@/contexts/plan-builder";
 import { Plan } from "@/types";
+import { SaveOutlined } from "@ant-design/icons";
 
 export default function NewPlanPage() {
-  const [plan, setPlan] =  useState<Plan | undefined>(undefined);
+  const [loading, setLoading] = useState<boolean>(false);
+
   const history = useHistory();
-
-  useEffect(() => {
-    // loadPlanData();
-  }, []);
-
-  // const loadPlanData = async () => {
-  //   const data = await services.plans.getPlanData("SysqEasds5C6oTHEpjPw");
-  //   console.log({ data });
-  // };
-
   const [form] = Form.useForm();
 
   const onSave = async (saveChanges?: (plan: Plan) => any) => {
-    const updatedPlanData = form.getFieldsValue();
+    setLoading(true);
+    try {
+      const updatedPlanData = form.getFieldsValue();
 
-    if (saveChanges) {
-      const plan: Plan | undefined = await saveChanges(updatedPlanData);
-      // console.log(plan)
-
-      if (plan?.id) {
-        history.push(`/plans/${plan.id}`)
+      if (saveChanges) {
+        const plan: Plan | undefined = await saveChanges(updatedPlanData);
+  
+        if (plan?.id) {
+          history.push(`/plans/${plan.id}`)
+        }
       }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -52,13 +50,25 @@ export default function NewPlanPage() {
                 </Breadcrumb>
               }>
               <Section
-                title="Plan"
+                title="Crear nuevo plan"
                 extra={<Button
+                  disabled={loading}
+                  icon={<SaveOutlined />}
                   onClick={() => onSave(actions?.saveChanges)}
-                  type="primary">Guardar</Button>}>
+                  type="primary">Guardar nuevo plan</Button>}>
                 <ExercisesSetModalProvider>
-                    <PlanBuilder form={form} />
+                  <PlanBuilder form={form} />
                 </ExercisesSetModalProvider>
+                <div
+                  style={{ width: "100%", textAlign: "right" }}>
+                  <Button
+                    disabled={loading}
+                    icon={<SaveOutlined />}
+                    onClick={() => onSave(actions?.saveChanges)}
+                    type="primary">
+                    Guardar nuevo plan
+                  </Button>
+                </div>
               </Section>
             </PanelLayout>
 

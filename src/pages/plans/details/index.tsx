@@ -1,9 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState } from "react";
 import { Breadcrumb, Button, Form } from "antd";
+import { SaveOutlined, DeleteOutlined } from "@ant-design/icons";
 import { useParams } from 'react-router-dom'
 import { Link } from "react-router-dom";
-import { PanelLayout, Section, PlanBuilder } from "@/components/shared";
+import { PanelLayout, Section, PlanBuilder, Visibility } from "@/components/shared";
 import { PlanBuilderContext, PlanBuilderProvider } from "@/contexts/plan-builder";
 import * as services from "@/services";
 import { Plan } from "@/types";
@@ -65,12 +66,22 @@ export default function PlanDetailsPage() {
             }>
             <Section
               loading={loading}
-              title="Plan"
-              extra={<Button
-                onClick={() => onSave(actions?.saveChanges)}
-                type="primary">
-                Guardar
-              </Button>}>
+              title="Detalles del plan"
+              extra={
+                <Visibility visible={!!plan?.id}>
+                  <Button
+                    icon={<SaveOutlined />}
+                    onClick={() => onSave(actions?.saveChanges)}
+                    type="primary">
+                    Guardar cambios
+                  </Button>
+                  <Button
+                    icon={<DeleteOutlined />}
+                    onClick={() => onSave(actions?.saveChanges)}
+                    color="red">
+                    Eliminar
+                  </Button>
+                </Visibility>}>
               <PlanBuilder form={form} plan={plan} />
             </Section>
           </PanelLayout>);
