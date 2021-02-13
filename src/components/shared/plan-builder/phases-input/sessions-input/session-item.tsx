@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState } from "react";
 import { Button, Card, Space, Typography } from "antd";
-import { DownOutlined, EditOutlined, ThunderboltOutlined, UpOutlined, DeleteOutlined } from "@ant-design/icons";
+import { DownOutlined, EyeOutlined, ThunderboltOutlined, UpOutlined, DeleteOutlined } from "@ant-design/icons";
 import { ExercisesSetModalContext, ExercisesSetModalProvider } from "@/contexts";
 import { Routine, Session } from "@/types";
 
@@ -60,9 +60,8 @@ export function SessionItem(props: { session: Session, onChange: (session: Sessi
                   }}>
                   <Button
                     onClick={() => onEditSessionRoutines(openModal)}
-                    type="text"
-                    icon={<EditOutlined />}>
-                    Editar
+                    type="dashed"
+                    icon={<EyeOutlined />}>
                   </Button>
                   <Button type="dashed" icon={<UpOutlined />}></Button>
                   <Button type="dashed" icon={<DownOutlined />}></Button>
@@ -75,7 +74,7 @@ export function SessionItem(props: { session: Session, onChange: (session: Sessi
               </Space>
               {session?.routines?.length ?
                 <Typography.Text>
-                  Has click en el botón <EditOutlined /> para ver
+                  Has click en el botón <EyeOutlined /> para ver
                   las rutinas de la sesión
                 </Typography.Text>
                 : <Typography.Text type="secondary">

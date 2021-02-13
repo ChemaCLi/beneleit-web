@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, List, Row, Col } from "antd";
+import { Button, List, Row, Col, Space } from "antd";
 import { ExerciseField } from "./exercise-field";
 import Avatar from "antd/lib/avatar/avatar";
 import {
@@ -51,9 +51,11 @@ export function RoutineItem(
             exercises={exercises} />
         </Col>
         <Col span={4}>
-          <Button type="dashed" icon={<DeleteOutlined />}></Button>
-          <Button type="dashed" icon={<UpOutlined />}></Button>
-          <Button type="dashed" icon={<DownOutlined />}></Button>
+          <Space direction="horizontal" size="small">
+            <Button type="dashed" icon={<UpOutlined />}></Button>
+            <Button type="dashed" icon={<DownOutlined />}></Button>
+            <Button type="dashed" icon={<DeleteOutlined />}></Button>
+          </Space>
         </Col>
       </Row>
     </List.Item>

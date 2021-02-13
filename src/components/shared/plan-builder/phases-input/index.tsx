@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Button, Card, Collapse } from "antd";
-import { PlusCircleOutlined } from '@ant-design/icons';
+import { Button, Card, Collapse, Space } from "antd";
+import { DeleteOutlined, DownOutlined, PlusCircleOutlined, UpOutlined } from '@ant-design/icons';
 import * as uid from "uuid";
 import { Phase } from "@/types";
 import { PhaseItem } from "./phase-item";
@@ -19,6 +19,10 @@ export function PhasesInput(props: PhasesInputProps) {
     props.onChange && props.onChange(updatedPhases);
   };
 
+  const handleOnRemovePhase= () => {
+
+  };
+
   return (
     <Card
       headStyle={{ backgroundColor: "#001529", color: "#fff" }}
@@ -33,6 +37,16 @@ export function PhasesInput(props: PhasesInputProps) {
               <Collapse accordion defaultActiveKey={["1"]}>
                 {items.map((phase: Phase, idx: number) => (
                   <Collapse.Panel
+                    extra={<Space direction="horizontal" size="small">
+                      <Button type="dashed" icon={<UpOutlined />}></Button>
+                      <Button type="dashed" icon={<DownOutlined />}></Button>
+                      <Button
+                        type="dashed"
+                        onChange={handleOnRemovePhase}
+                        icon={<DeleteOutlined />}>
+                        Eliminar fase
+                      </Button>
+                    </Space>}
                     key={phase.id}
                     className={styles.phaseContainer}
                     header={`Fase ${idx + 1}`}>
