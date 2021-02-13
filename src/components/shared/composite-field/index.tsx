@@ -39,19 +39,6 @@ export function CompositeField({
     }
   }, [value])
 
-  const handleMaxReached = (items: any[]) => {
-    if(typeof maxItems !== "undefined") {
-      if(items.length >= maxItems) {
-        setState({ ...state, maxReached: true })
-        return true
-      }
-      else if(state.maxReached) {
-        setState({ ...state, maxReached: false })
-        return false
-      }
-    }
-  }
-
   const isMaxReached = (count: number) => {
     if(typeof maxItems === "undefined") {
       return false;

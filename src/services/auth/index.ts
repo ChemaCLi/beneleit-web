@@ -6,7 +6,7 @@ export async function signInWithEmailAndPassword(
 ) {
   try {
     if (!email || !password)
-      throw "Error: invalid email or password";
+      throw new Error("invalid email or password");
 
     return await firebase
       .auth()

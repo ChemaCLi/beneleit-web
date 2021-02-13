@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useContext, useEffect } from "react";
 import { Modal, Form, Input, Select } from "antd";
 import { ExerciseModalContext } from "@/contexts";
