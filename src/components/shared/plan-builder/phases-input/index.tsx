@@ -1,6 +1,7 @@
+/* eslint-disable no-multi-str */
 import React, { useEffect, useState } from "react";
-import { Button, Card, Collapse, Space } from "antd";
-import { DeleteOutlined, DownOutlined, PlusCircleOutlined, UpOutlined } from '@ant-design/icons';
+import { Button, Card, Collapse, Space, Modal } from "antd";
+import { DeleteOutlined, DownOutlined, PlusCircleOutlined, UpOutlined, WarningOutlined } from '@ant-design/icons';
 import * as uid from "uuid";
 import { Phase } from "@/types";
 import { PhaseItem } from "./phase-item";
@@ -19,8 +20,19 @@ export function PhasesInput(props: PhasesInputProps) {
     props.onChange && props.onChange(updatedPhases);
   };
 
-  const handleOnRemovePhase= () => {
-
+  const handleOnRemovePhase = (removeItemCallback: any, idx: number) => {
+    Modal.confirm({
+      okText: "Eliminar fase",
+      cancelText: "Cancelar",
+      title: "Eliminar fase",
+      icon: <WarningOutlined />,
+      content: "¿Deseas eliminar esta fase? \
+        Se perderán todos los datos de la fase.",
+      onOk: () => {
+        const remove = removeItemCallback(idx);
+        remove();
+      }
+    });
   };
 
   return (
@@ -31,18 +43,26 @@ export function PhasesInput(props: PhasesInputProps) {
         value={phases}
         isAddDisabled={true}
         onChange={onChange}>
-        {({ items, addNew, removeItem, replaceItemAtIndex }: any) => {
+        {({ items, addNew, removeItem, replaceItemAtIndex, moveItemDown, moveItemUp }: any) => {
           return (
             <div style={{ width: "100%" }}>
               <Collapse accordion defaultActiveKey={["1"]}>
                 {items.map((phase: Phase, idx: number) => (
                   <Collapse.Panel
                     extra={<Space direction="horizontal" size="small">
-                      <Button type="dashed" icon={<UpOutlined />}></Button>
-                      <Button type="dashed" icon={<DownOutlined />}></Button>
+                      <Button
+                        onClick={() => moveItemUp(idx)}
+                        type="dashed"
+                        icon={<UpOutlined />}>
+                      </Button>
+                      <Button
+                        onClick={() => moveItemDown(idx)}
+                        type="dashed"
+                        icon={<DownOutlined />}>
+                      </Button>
                       <Button
                         type="dashed"
-                        onChange={handleOnRemovePhase}
+                        onClick={() => handleOnRemovePhase(removeItem, idx)}
                         icon={<DeleteOutlined />}>
                         Eliminar fase
                       </Button>
