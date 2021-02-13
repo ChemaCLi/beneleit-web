@@ -49,6 +49,10 @@ export default function PlanDetailsPage() {
     }    
   };
 
+  const onDelete = async (deletePlan?: (id: string) => Promise<any>) => {
+    deletePlan && await deletePlan(plan?.id || "");
+  };
+
   return (
     <PlanBuilderProvider>
       <PlanBuilderContext.Consumer>
@@ -82,7 +86,7 @@ export default function PlanDetailsPage() {
                   <Button
                     disabled={busy}
                     icon={<DeleteOutlined />}
-                    onClick={() => onSave(actions?.saveChanges)}
+                    onClick={() => onDelete(actions?.deletePlan)}
                     color="red">
                     Eliminar
                   </Button>
@@ -101,7 +105,7 @@ export default function PlanDetailsPage() {
                   <Button
                     disabled={busy}
                     icon={<DeleteOutlined />}
-                    onClick={() => onSave(actions?.saveChanges)}
+                    onClick={() => onDelete(actions?.deletePlan)}
                     color="red">
                     Eliminar
                   </Button>
