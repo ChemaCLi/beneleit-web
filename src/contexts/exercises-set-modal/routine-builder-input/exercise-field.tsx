@@ -99,7 +99,7 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
                   )} />
               </Form.Item>
             </Col>
-            <Col span={6}>
+            <Col span={8}>
               <Form.Item
                 initialValue="REPETITIONS"
                 style={{ margin: "0px" }}
@@ -112,7 +112,7 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
                   placeholder="Tipo de repeticiones" />
               </Form.Item>
             </Col>
-            <Col span={6}>
+            <Col span={4}>
               <Form.Item
                 initialValue={0}
                 style={{ margin: "0px" }}
