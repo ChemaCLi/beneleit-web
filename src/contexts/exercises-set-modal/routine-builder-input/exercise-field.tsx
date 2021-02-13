@@ -58,6 +58,7 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
         { type === "REST" ?
           <Col span={24}>
             <Form.Item
+              initialValue={0}
               style={{ margin: "0px" }}
               name="units"
               rules={[{ required: true }]}>
@@ -100,6 +101,7 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
             </Col>
             <Col span={6}>
               <Form.Item
+                initialValue="REPETITIONS"
                 style={{ margin: "0px" }}
                 name="unitsType"
                 rules={[{ required: true }]}>
@@ -112,10 +114,12 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
             </Col>
             <Col span={6}>
               <Form.Item
+                initialValue={0}
                 style={{ margin: "0px" }}
                 name="units"
                 rules={[{ required: true }]}>
                 <Input
+                  min={0}
                   onBlur={onFormFieldsBlur}
                   type="number"
                   placeholder="Cantidad" />
