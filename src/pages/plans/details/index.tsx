@@ -19,10 +19,23 @@ export default function PlanDetailsPage() {
     loadPlanData();
   }, []);
 
+  // const storePlan = (plan: Plan) => {
+  //   localStorage.setItem("plan", JSON.stringify(plan));
+  // };
+
+  // const getStoredPlan = () => {
+  //   const planData = localStorage.getItem("plan");
+  //   return planData ? JSON.parse(planData) as Plan : null;
+  // };
+
   const loadPlanData = async () => {
     setLoading(true);
+    // const storedPlan = getStoredPlan();
     const planData = await services.plans.getPlanData(params?.id);
-    setPlan(planData);
+    // planData && storePlan(planData);
+
+    setPlan(planData as any);
+
     setLoading(false);
   };
 
