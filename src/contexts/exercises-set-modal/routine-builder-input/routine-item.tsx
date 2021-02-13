@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, List, Space, Row, Col } from "antd";
+import { Button, List, Row, Col } from "antd";
 import { ExerciseField } from "./exercise-field";
 import Avatar from "antd/lib/avatar/avatar";
 import {
@@ -38,9 +38,9 @@ export function RoutineItem(
       <Row gutter={16} align="middle" style={{ width: "100%" }}>
         <Col span={2}>
           <Avatar
-            style={{ backgroundColor: typeColors[item.type] }}
+            style={{ backgroundColor: item?.type && typeColors[item.type] }}
             size="large">
-            {initials[item.type]}
+            {item?.type && initials[item.type]}
           </Avatar>
         </Col>
         <Col span={18}>

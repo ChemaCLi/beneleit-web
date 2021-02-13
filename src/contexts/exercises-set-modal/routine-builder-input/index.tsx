@@ -6,7 +6,7 @@ import { PlusCircleOutlined } from "@ant-design/icons";
 import { RoutineItem } from "./routine-item";
 import { Block, BlockType, Exercise, ExerciseItem, Routine, RoutineType } from "@/types";
 
-export type RoutineExerciseItemType =  ExerciseItem & { type: BlockType }
+export type RoutineExerciseItemType =  ExerciseItem & { type?: BlockType }
 
 export function RoutineBuilderInput({
   onChange,
@@ -18,29 +18,46 @@ export function RoutineBuilderInput({
   const [items, setItems] = useState<RoutineExerciseItemType[]>([]);
 
   useEffect(() => {
+    const items = convertBlocksIntoItems(value?.blocks ?? []);
+
     setRoutine(value);
+    setItems(items);
   }, [value]);
 
-  useEffect(() => {
-    const blocks = convertItemsIntoBlocks(items);
-
-    const routineCopy = routine;
-
-    if (routineCopy)
-      routineCopy.blocks = blocks;
-
-    setRoutine(routineCopy);
-    onChange && onChange(routineCopy);
-
-  }, [items]);
-
   const onAddItem = (type: BlockType) => {
-    setItems(items => {
-      const updatedItems = Array.from(items);
-      updatedItems.push({ id: uid.v4(), type });
+    const updatedItems = Array.from(items);
+    updatedItems.push({ id: uid.v4(), type });
 
-      return updatedItems;
+    setItems(updatedItems);
+    handleOnRoutineChange(updatedItems);
+  };
+
+  const onItemChange = (routineExerciseItem: RoutineExerciseItemType) => {
+    const itemsCopy = Array.from(items);
+    const updatedItems = itemsCopy.map(item => {
+      if (item.id === routineExerciseItem.id) {
+        item = routineExerciseItem;
+      }
+      return item;
     });
+
+    setItems(updatedItems);
+    handleOnRoutineChange(updatedItems);
+  };
+
+  const convertBlocksIntoItems = (blocks: Block[]) => {
+    const items = blocks.reduce((items: RoutineExerciseItemType[], block) => {
+      block.exercises?.forEach(exercise => {
+        items.push({
+          ...exercise,
+          type: block.type,
+        });
+      });
+
+      return items;
+    }, []);
+
+    return items;
   };
 
   const convertItemsIntoBlocks = (items: RoutineExerciseItemType[]) => {
@@ -70,19 +87,16 @@ export function RoutineBuilderInput({
     return blocks;
   };
 
-  const onItemChange = (routineExerciseItem: RoutineExerciseItemType) => {
-    setItems(items => {
-      const itemsCopy = Array.from(items);
-      const updatedItems = itemsCopy.map(item => {
-        if (item.id === routineExerciseItem.id) {
-          item = routineExerciseItem;
-        }
-        return item;
-      });
+  const handleOnRoutineChange = (updatedItems: RoutineExerciseItemType[]) => {
+    const blocks = convertItemsIntoBlocks(updatedItems);
+    const routineCopy = { ...routine } as Routine;
 
-      return updatedItems;
-    });
-  };
+    if (routineCopy)
+      routineCopy.blocks = blocks;
+
+    setRoutine(routineCopy);
+    onChange && onChange(routineCopy);
+  }
 
   return (
     <div style={{ width: "100%" }}>

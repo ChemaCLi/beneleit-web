@@ -9,7 +9,7 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
   onChange?: (item: ExerciseItem) => any,
   value?: ExerciseItem,
   exercises: Exercise[],
-  type: BlockType
+  type?: BlockType
 }) {
   const { openModal } = useContext(ExerciseModalContext);
   const [form] = Form.useForm();
