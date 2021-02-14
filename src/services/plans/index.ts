@@ -58,3 +58,11 @@ export async function getPlanData(id?: string) {
 
   return (await getPlanData({ id: id }))?.data?.plan as Plan | undefined;
 }
+
+export async function deletePlan(id: string) {
+  if (!id)
+    throw new Error("UID is required");
+
+  await firestore.collection("plans").doc(id).delete();
+  return id;
+}

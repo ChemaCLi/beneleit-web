@@ -55,7 +55,7 @@ export function ExerciseModalProvider({ children, onRefetch }: any) {
       closeModal && closeModal();
   
       updateState({ loading: false });
-      message.success("Ejercicio guardado");
+      message.success("Ejercicio guardado 👍");
 
       onRefetch();
     } catch (e) {

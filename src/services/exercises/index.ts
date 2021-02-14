@@ -42,3 +42,10 @@ export async function getById(id: string) {
 
   return exercise as Exercise;
 }
+
+export async function remove(id: string) {
+  if (!id)
+    throw new Error("UID is required");
+
+  await firestore.collection("exercises").doc(id).delete();
+}

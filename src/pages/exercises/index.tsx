@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Breadcrumb, Table, Tag, Space, Button } from "antd";
+import { Breadcrumb, Table, Tag, Space, Button, message, Modal } from "antd";
 import { PanelLayout, Section } from "@/components/shared";
 import { Extras } from "@/components/exercises";
 import { Exercise } from "@/types";
@@ -7,6 +7,7 @@ import { useUpdateState } from "@/hooks";
 import * as services from "@/services";
 import { ExerciseModalProvider, ExerciseModalContext } from "@/contexts";
 import { genders, getReadableValue, routineTypes } from '@/utils';
+import { DeleteOutlined, EyeOutlined, WarningOutlined } from "@ant-design/icons";
 
 export default function ExercisesPage() {
   const [state, setState] = useState<{
@@ -37,6 +38,32 @@ export default function ExercisesPage() {
 
   const onFilter = (filterString?: string) => {
     getExercises(filterString);
+  };
+
+
+  const deleteExercise = async (id: string) => {
+    const dismissLoader = message.loading("Eliminando ejercicio...");
+
+    try {
+      await services.exercises.remove(id);
+      message.success("El ejercicio ha sido eliminado 👍")
+    } catch (error) {
+      console.error(error);
+    } finally {
+      await getExercises();
+      dismissLoader();
+    }
+  };
+
+  const onDeleteExercise = async (id: string) => {
+    Modal.confirm({
+      icon: <WarningOutlined />,
+      title: "Eliminad ejercicio",
+      content: "¿Deseas eliminar el ejercicio seleccionado?",
+      okText: "Eliminar ejercicio",
+      cancelText: "Cancelar",
+      onOk: () => deleteExercise(id)
+    });
   };
 
   return (
@@ -86,15 +113,14 @@ export default function ExercisesPage() {
                     return (
                     <Space size="middle">
                       <Button
-                        type="link"
+                        icon={<EyeOutlined />}
+                        type="dashed"
                         onClick={() => openModal && openModal({ id }) }>
-                        Editar
                       </Button>
                       <Button
-                        type="link"
-                        style={{ color: "#b00" }}
-                        onClick={() => openModal && openModal({ id }) }>
-                        Eliminar
+                        icon={<DeleteOutlined />}
+                        type="dashed"
+                        onClick={() => onDeleteExercise(id)}>
                       </Button>
                     </Space>);
                   }} />

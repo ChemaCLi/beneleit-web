@@ -1,10 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from "react"
-import { Button } from "antd"
+import { Button, message } from "antd"
 import { PlusOutlined } from "@ant-design/icons"
 import { v4 as uuid } from "uuid"
 import { Visibility } from "../visibility";
 import { CompositeFiledProps } from "./types";
+import { arrayMove } from "@/utils";
 
 export function CompositeField({
   children,
@@ -37,19 +38,6 @@ export function CompositeField({
       })
     }
   }, [value])
-
-  const handleMaxReached = (items: any[]) => {
-    if(typeof maxItems !== "undefined") {
-      if(items.length >= maxItems) {
-        setState({ ...state, maxReached: true })
-        return true
-      }
-      else if(state.maxReached) {
-        setState({ ...state, maxReached: false })
-        return false
-      }
-    }
-  }
 
   const isMaxReached = (count: number) => {
     if(typeof maxItems === "undefined") {
@@ -97,6 +85,30 @@ export function CompositeField({
     }
   }
 
+  const moveItemUp = (idx: number) => {
+    const updatedItems = arrayMove(state.items, idx, idx - 1);
+
+    setState(prevState => ({
+      ...prevState,
+      items: updatedItems
+    }));
+
+    onChange && onChange(updatedItems);
+    message.info("El elemento ha sido reposicionado arriba 🔼");
+  };
+
+  const moveItemDown = (idx: number) => {
+    const updatedItems = arrayMove(state.items, idx, idx + 1);
+
+    setState(prevState => ({
+      ...prevState,
+      items: updatedItems
+    }));
+
+    onChange && onChange(updatedItems);
+    message.info("El elemento ha sido reposicionado abajo 🔽");
+  };
+
   return (
     <div {...props}>
       {
@@ -105,7 +117,9 @@ export function CompositeField({
           updateItem,
           addNew,
           removeItem,
-          replaceItemAtIndex
+          replaceItemAtIndex,
+          moveItemDown,
+          moveItemUp
         })
       }
       <Visibility visible={!isAddDisabled && !addButton}>

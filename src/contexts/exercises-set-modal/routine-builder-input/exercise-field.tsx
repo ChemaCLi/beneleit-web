@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useContext, useCallback, useState, useEffect } from "react";
 import { BlockType, Exercise, ExerciseItem } from "@/types";
 import { Button, Col, Form, Input, Row, Select } from "antd";
@@ -9,7 +10,7 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
   onChange?: (item: ExerciseItem) => any,
   value?: ExerciseItem,
   exercises: Exercise[],
-  type: BlockType
+  type?: BlockType
 }) {
   const { openModal } = useContext(ExerciseModalContext);
   const [form] = Form.useForm();
@@ -20,6 +21,13 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
     setExerciseItem(value);
   }, [value]);
 
+  useEffect(() => {
+    form.setFieldsValue({
+      ...value,
+      exercise: value?.exerciseRef?.id
+    });
+  }, []);
+
   const exerciseOptions = exercises.map(
     useCallback(exercise => ({
       label: exercise?.name,
@@ -27,7 +35,9 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
     } as { label: string, value: string }),
   []));
 
-  const onFormValuesChange = (_: any, values: any) => {
+  const onFormFieldsBlur =  async () => {
+    const values = form.getFieldsValue();
+
     const updatedItem = {
       ...exerciseItem,
       ...values,
@@ -42,17 +52,18 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
 
   return (
     <Form
-      onValuesChange={onFormValuesChange}
       name="another-form"
       form={form}>
       <Row gutter={16} align="middle" style={{ width: "100%" }}>
         { type === "REST" ?
           <Col span={24}>
             <Form.Item
+              initialValue={0}
               style={{ margin: "0px" }}
               name="units"
               rules={[{ required: true }]}>
               <Input
+                onBlur={onFormFieldsBlur}
                 addonAfter={"segundos"}
                 type="number"
                 placeholder="Cantidad en segundos" />
@@ -66,6 +77,7 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
                 name="exercise"
                 rules={[{ required: true }]}>
                 <Select
+                  onBlur={onFormFieldsBlur}
                   showSearch
                   allowClear
                   optionFilterProp="label"
@@ -87,23 +99,30 @@ export function ExerciseField({ exercises = [], onChange, value, type }: {
                   )} />
               </Form.Item>
             </Col>
-            <Col span={6}>
+            <Col span={8}>
               <Form.Item
+                initialValue="REPETITIONS"
                 style={{ margin: "0px" }}
                 name="unitsType"
                 rules={[{ required: true }]}>
                 <Select
+                  onBlur={onFormFieldsBlur}
                   allowClear
                   options={unitTypes}
                   placeholder="Tipo de repeticiones" />
               </Form.Item>
             </Col>
-            <Col span={6}>
+            <Col span={4}>
               <Form.Item
+                initialValue={0}
                 style={{ margin: "0px" }}
                 name="units"
                 rules={[{ required: true }]}>
-                <Input type="number" placeholder="Cantidad" />
+                <Input
+                  min={0}
+                  onBlur={onFormFieldsBlur}
+                  type="number"
+                  placeholder="Cantidad" />
               </Form.Item>
             </Col>
           </>

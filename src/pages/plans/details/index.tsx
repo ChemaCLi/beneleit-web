@@ -1,9 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState } from "react";
 import { Breadcrumb, Button, Form } from "antd";
+import { SaveOutlined, DeleteOutlined } from "@ant-design/icons";
 import { useParams } from 'react-router-dom'
 import { Link } from "react-router-dom";
-import { PanelLayout, Section, PlanBuilder } from "@/components/shared";
+import { PanelLayout, Section, PlanBuilder, Visibility } from "@/components/shared";
 import { PlanBuilderContext, PlanBuilderProvider } from "@/contexts/plan-builder";
 import * as services from "@/services";
 import { Plan } from "@/types";
@@ -12,6 +13,7 @@ export default function PlanDetailsPage() {
   const params = useParams() as any;
   const [plan, setPlan] =  useState<Plan | undefined>(undefined);
   const [loading, setLoading] = useState<boolean>(false);
+  const [busy, setBusy] = useState<boolean>(false);
 
   const [form] = Form.useForm();
 
@@ -21,16 +23,34 @@ export default function PlanDetailsPage() {
 
   const loadPlanData = async () => {
     setLoading(true);
-    const planData = await services.plans.getPlanData(params?.id);
-    setPlan(planData);
-    setLoading(false);
+
+    try {
+      const planData = await services.plans.getPlanData(params?.id);
+      setPlan(planData as any);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const onSave = (saveChanges?: (plan: Plan) => any) => {
-    const updatedPlanData = form.getFieldsValue();
-    updatedPlanData.id = plan?.id;
+  const onSave = async (saveChanges?: (plan: Plan) => any) => {
+    setBusy(true);
 
-    saveChanges && saveChanges(updatedPlanData)
+    try {
+      const updatedPlanData = form.getFieldsValue();
+      updatedPlanData.id = plan?.id;
+  
+      saveChanges && await saveChanges(updatedPlanData)
+    } catch(error) {
+      console.error(error);
+    } finally {
+      setBusy(false);
+    }    
+  };
+
+  const onDelete = async (deletePlan?: (id: string) => Promise<any>) => {
+    deletePlan && await deletePlan(plan?.id || "");
   };
 
   return (
@@ -52,13 +72,45 @@ export default function PlanDetailsPage() {
             }>
             <Section
               loading={loading}
-              title="Plan"
-              extra={<Button
-                onClick={() => onSave(actions?.saveChanges)}
-                type="primary">
-                Guardar
-              </Button>}>
+              title="Detalles del plan"
+              extra={
+                <Visibility visible={!!plan?.id}>
+                  <Button
+                    loading={busy}
+                    style={{ marginRight: "12px" }}
+                    icon={<SaveOutlined />}
+                    onClick={() => onSave(actions?.saveChanges)}
+                    type="primary">
+                    Guardar cambios
+                  </Button>
+                  <Button
+                    disabled={busy}
+                    icon={<DeleteOutlined />}
+                    onClick={() => onDelete(actions?.deletePlan)}
+                    color="red">
+                    Eliminar
+                  </Button>
+                </Visibility>}>
               <PlanBuilder form={form} plan={plan} />
+              <div style={{ width: "100%", textAlign: "right" }}>
+                <Visibility visible={!!plan?.id}>
+                  <Button
+                    loading={busy}
+                    style={{ marginRight: "12px" }}
+                    icon={<SaveOutlined />}
+                    onClick={() => onSave(actions?.saveChanges)}
+                    type="primary">
+                    Guardar cambios
+                  </Button>
+                  <Button
+                    disabled={busy}
+                    icon={<DeleteOutlined />}
+                    onClick={() => onDelete(actions?.deletePlan)}
+                    color="red">
+                    Eliminar
+                  </Button>
+                </Visibility>
+              </div>
             </Section>
           </PanelLayout>);
         }}
