@@ -2,6 +2,7 @@ import firebase from "firebase/app";
 import "firebase/analytics";
 import "firebase/auth";
 import "firebase/firestore";
+import "firebase/functions"
 
 const firebaseConfig = {
   apiKey: "AIzaSyATg4YpUFsC7czfUIN2FeKUC_fga_mutnk",
@@ -14,7 +15,12 @@ const firebaseConfig = {
   measurementId: "G-YNPDHCSB54"
 };
 
-firebase.initializeApp(firebaseConfig);
+try {
+  firebase.initializeApp(firebaseConfig);
+} catch (e){
+  console.error(e);
+}
+
 const firestore = firebase.firestore();
 
 export {

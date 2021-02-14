@@ -1,10 +1,11 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useContext, useEffect } from "react";
 import { Modal, Form, Input, Select } from "antd";
 import { ExerciseModalContext } from "@/contexts";
 import { Exercise } from "@/types";
 import { routineTypes } from "@/utils/select-options";
 import ReactPlayer from "react-player";
-import { Visibility } from "@/components/visibility";
+import { Visibility } from "@/components/shared/visibility";
 import { genders } from "@/utils/select-options";
 
 export function ExerciseModal() {

@@ -1,15 +1,15 @@
 import { createContext } from "react";
-import { Exercise } from "@/types";
+import { Routine } from "@/types";
 
 export const ExercisesSetModalContext = createContext
   <ExerciseModalContextValue>({ });
 interface ExerciseModalContextValue {
-  loading?: boolean;
-  fetching?: boolean;
-  data?: Partial<Exercise>;
-  openModal?: (exercise?: Partial<Exercise>) => any;
+  openModal?: (routines?: Routine[]) => any;
   isOpen?: boolean;
   onCancel?: () => any;
   closeModal?: () => any;
-  onSave?: (exercise: Partial<Exercise>) => Promise<any>;
+  onSave?: (routines: Routine[]) => Routine[];
+  femaleRoutines?: Routine[];
+  maleRoutines?: Routine[];
+  setSaveCallback?: (callback: (routines: Routine[]) => any) => any;
 }

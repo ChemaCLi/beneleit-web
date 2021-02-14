@@ -1,5 +1,5 @@
 import { Plan } from "@/types";
-import { firestore } from "@/services";
+import { firestore, firebase } from "@/services";
 import { purgeValues } from "@/utils";
 
 export async function upsert(plan: Partial<Plan>) {
@@ -7,8 +7,15 @@ export async function upsert(plan: Partial<Plan>) {
 
   if (plan.id) {
     await firestore.collection("plans").doc(plan.id).update(plan);
+    return plan;
   } else {
-    await firestore.collection("plans").add(plan);
+    const planDocRef = await firestore.collection("plans").add(plan);
+    const planSnapshot = await planDocRef.get();
+    const planData = planSnapshot.data() || {};
+
+    Object.assign(planData, { id: planSnapshot.id });
+
+    return planData as Plan;
   }
 }
 
@@ -41,4 +48,21 @@ export async function getById(id: string) {
   Object.assign(plan, { id: planDoc?.id });
 
   return plan as Plan;
+}
+
+export async function getPlanData(id?: string) {
+  if (!id)
+    throw new Error("UID is required");
+
+  const getPlanData = firebase.functions().httpsCallable("getPlanData");
+
+  return (await getPlanData({ id: id }))?.data?.plan as Plan | undefined;
+}
+
+export async function deletePlan(id: string) {
+  if (!id)
+    throw new Error("UID is required");
+
+  await firestore.collection("plans").doc(id).delete();
+  return id;
 }
