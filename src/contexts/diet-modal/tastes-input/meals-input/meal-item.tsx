@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react"
-import { Button, Input, Select } from "antd";
+import { Row, Col, Input, Select } from "antd";
 import { Meal } from "@/types";
+import { CloseCircleOutlined } from "@ant-design/icons";
 
 interface MealItemProps {
   onChange?: (meal: Partial<Meal>, idx: number) => any
@@ -33,23 +34,34 @@ export function MealItem(props: MealItemProps) {
   }
 
   return (
-    <div>
-      <Button onClick={onRemove}>Eliminar</Button>
-      <span>Comida:</span>
-      <Select
-        value={meal.name}
-        onChange={(name) => onNameChanges(name as string)}>
-        <Select.Option value="breakfast">Desayuno</Select.Option>
-        <Select.Option value="snack">Almuerzo</Select.Option>
-        <Select.Option value="lunch">Comida</Select.Option>
-        <Select.Option value="tea-time">Merienda</Select.Option>
-        <Select.Option value="dinner">Cena</Select.Option>
-      </Select>
-      <Input.TextArea
-        value={meal.foods?.map(({ description }) => description).join("\n")}
-        onChange={({ target: { value } }) => onFoodsChange(value)}
-        placeholder="Ingresa los platillos en forma de lista..."
-        rows={6} />
+    <div className="mealCard">
+      <Row gutter={2} style={{ width: "100%" }}>
+        <Col span={1}>
+          <CloseCircleOutlined onClick={onRemove} />
+        </Col>
+        <Col span={23}>
+          <label htmlFor="mealItem">Comida:</label>
+          <Select
+            id="mealItem"
+            style={{ marginBottom: "1rem" }}
+            value={meal.name}
+            placeholder="Tipo de comida"
+            onChange={(name) => onNameChanges(name as string)}>
+            <Select.Option value="breakfast">Desayuno</Select.Option>
+            <Select.Option value="snack">Almuerzo</Select.Option>
+            <Select.Option value="lunch">Comida</Select.Option>
+            <Select.Option value="tea-time">Merienda</Select.Option>
+            <Select.Option value="dinner">Cena</Select.Option>
+          </Select>
+          <label htmlFor="food">Alimentos:</label>
+          <Input.TextArea
+            id="food"
+            value={meal.foods?.map(({ description }) => description).join("\n")}
+            onChange={({ target: { value } }) => onFoodsChange(value)}
+            placeholder="Ingresa los platillos en forma de lista..."
+            rows={6} />
+        </Col>
+      </Row>
     </div>
   );
 }

@@ -11,3 +11,18 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+.mealCard {
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: #ffffff;
+  border-radius: 5px;
+  border: solid 1px #d8d8d8;
+  margin-bottom: 1rem;
+  padding: 1rem;
+}
+
+.mealCard:hover {
+  box-shadow: 5px 5px 15px 5px rgba(0, 0, 0, .1);
+  transition: all .1s;
+}
