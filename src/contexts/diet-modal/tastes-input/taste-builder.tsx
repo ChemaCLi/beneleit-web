@@ -22,7 +22,9 @@ export function TasteBuilder(props: TasteBuilderProps) {
   };
 
   const handleOnMealsChange = (meals: Partial<Meal>[]) => {
-
+    taste.meals = meals as Meal[];
+    setMeals(meals);
+    props.onChange(props.idx || 0, taste);
   };
 
   return (
@@ -35,7 +37,9 @@ export function TasteBuilder(props: TasteBuilderProps) {
         title="Notas"
         placeholder="Notas sobre la muestra" />
       <label>Comidas:</label>
-      <MealsInput />
+      <MealsInput
+        value={meals}
+        onChange={handleOnMealsChange} />
     </div>
   );
 }

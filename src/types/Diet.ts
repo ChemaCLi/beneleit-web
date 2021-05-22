@@ -11,6 +11,7 @@ export interface Taste {
 }
 
 export interface Meal {
+  uid?: string;
   name: string;
   foods: Food[]
 }

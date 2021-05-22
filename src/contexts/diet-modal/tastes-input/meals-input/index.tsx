@@ -2,18 +2,25 @@ import { Button } from "antd";
 import React, { useState } from "react";
 import { Meal } from "@/types"
 import { MealItem } from "./meal-item";
+import { v4 as uuid } from "uuid"
 
 interface MealsInputProps {
   onChange?: (meals: Partial<Meal>[]) => any
+  value: Partial<Meal>[]
 }
 
 export function MealsInput(props: MealsInputProps) {
+  console.log({ value: props.value })
+
   const [meals, setMeals] = useState<Partial<Meal>[]>([])
 
   function onAddMeal() {
     setMeals(meals => {
       const updatedMeals = Array.from(meals);
-      updatedMeals.push({})
+      updatedMeals.push({
+        uid: uuid(),
+      })
+
       return updatedMeals;
     })
   }
@@ -28,7 +35,7 @@ export function MealsInput(props: MealsInputProps) {
     <div>
       {meals.map((meal, idx) => {
         return (
-          <div>
+          <div key={meal.uid}>
             <MealItem
               meal={meal}
               idx={idx}
@@ -38,7 +45,9 @@ export function MealsInput(props: MealsInputProps) {
       })}
       <Button
         style={{ marginTop: "1rem" }}
-        onClick={onAddMeal}>Agregar comida</Button>
+        onClick={onAddMeal}>
+        Agregar comida
+      </Button>
     </div>
   )
 }
