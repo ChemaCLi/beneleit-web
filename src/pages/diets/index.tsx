@@ -1,68 +1,67 @@
 import React, { useState, useEffect } from "react";
-import { Breadcrumb, Table, Tag, Space, Button, message, Modal } from "antd";
+import { Breadcrumb, Table, Space, Button, message, Modal } from "antd";
 import { PanelLayout, Section } from "@/components/shared";
 import { Extras } from "@/components/exercises";
-import { Exercise } from "@/types";
+import { Diet } from "@/types";
 import { useUpdateState } from "@/hooks";
 import * as services from "@/services";
-import { ExerciseModalProvider, ExerciseModalContext } from "@/contexts";
-import { genders, getReadableValue, routineTypes } from '@/utils';
+import { DietModalContext, DietModalProvider } from "@/contexts";
 import { DeleteOutlined, EyeOutlined, WarningOutlined } from "@ant-design/icons";
 
-export default function ExercisesPage() {
+export default function DietsPage() {
   const [state, setState] = useState<{
-    exercises: Exercise[],
+    diets: Diet[],
     loading: boolean
   }>({
-    exercises: [],
+    diets: [],
     loading: false
   });
 
   const { updateState } = useUpdateState(setState);
 
   useEffect(() => {
-    getExercises();
+    getDiets();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const getExercises = async (filterString?: string) => {
+  const getDiets = async (filterString?: string) => {
     updateState({ loading: true });
 
-    const exercises = await services.exercises.getAll(filterString);
+    const diets = await services.diets.getAll(filterString);
 
     updateState({
-      exercises,
+      diets,
       loading: false
     });
   };
 
   const onFilter = (filterString?: string) => {
-    getExercises(filterString);
+    getDiets(filterString);
   };
 
 
-  const deleteExercise = async (id: string) => {
-    const dismissLoader = message.loading("Eliminando ejercicio...");
+  const deleteDiet = async (id: string) => {
+    const dismissLoader = message.loading("Eliminando dieta...");
 
     try {
-      await services.exercises.remove(id);
-      message.success("El ejercicio ha sido eliminado 👍")
+      await services.diets.remove(id);
+      message.success("La dieta ha sido eliminada 👍")
     } catch (error) {
       console.error(error);
     } finally {
-      await getExercises();
+      await getDiets();
       dismissLoader();
     }
   };
 
-  const onDeleteExercise = async (id: string) => {
+  const onDeleteDiet = async (id: string) => {
     Modal.confirm({
       icon: <WarningOutlined />,
-      title: "Eliminad ejercicio",
-      content: "¿Deseas eliminar el ejercicio seleccionado?",
-      okText: "Eliminar ejercicio",
+      title: "Eliminar dieta",
+      content: "¿Deseas eliminar la dieta seleccionada?",
+      okText: "Eliminar dieta",
       cancelText: "Cancelar",
-      onOk: () => deleteExercise(id)
+      onOk: () => deleteDiet(id)
     });
   };
 
@@ -74,38 +73,19 @@ export default function ExercisesPage() {
           <Breadcrumb.Item>Dietas</Breadcrumb.Item>
         </Breadcrumb>
       }>
-      <ExerciseModalProvider onRefetch={getExercises}>
-        <ExerciseModalContext.Consumer>
+      <DietModalProvider onRefetch={getDiets}>
+        <DietModalContext.Consumer>
           {({ openModal }) => (
             <Section extra={<Extras onFilter={onFilter} />}>
               <Table
-                rowKey={exercise => exercise.id}
-                dataSource={state.exercises}
+                rowKey={diet => diet.id}
+                dataSource={state.diets}
                 loading={state.loading}>
                 <Table.Column
-                  dataIndex="name"
-                  title="Nombre" />
-                <Table.Column
-                  dataIndex="type"
-                  title="Tipo"
-                  render={(value) =>
-                    <Tag
-                      color={routineTypes.find(type => type.value === value)?.color}>
-                      {getReadableValue(routineTypes, value)}
-                    </Tag>
+                  dataIndex="kcal"
+                  title="Calorías"
+                  render={(value) => <span>{value} kcals</span>
                 } />
-                <Table.Column
-                  dataIndex="gender"
-                  title="Género objetivo"
-                  render={(gender) =>
-                    <Tag
-                      color={genders.find(type => type.value === gender)?.color}>
-                      {getReadableValue(genders, gender)}
-                    </Tag>
-                } />
-                <Table.Column
-                  dataIndex="description"
-                  title="Descripción" />
                 <Table.Column
                   dataIndex="id"
                   title="Opciones"
@@ -120,15 +100,15 @@ export default function ExercisesPage() {
                       <Button
                         icon={<DeleteOutlined />}
                         type="dashed"
-                        onClick={() => onDeleteExercise(id)}>
+                        onClick={() => onDeleteDiet(id)}>
                       </Button>
                     </Space>);
                   }} />
               </Table>
             </Section>
           )}
-        </ExerciseModalContext.Consumer>
-      </ExerciseModalProvider>
+        </DietModalContext.Consumer>
+      </DietModalProvider>
     </PanelLayout>
   );
 }

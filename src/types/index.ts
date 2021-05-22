@@ -6,3 +6,4 @@ export * from "./Plan";
 export * from "./Routine";
 export * from "./Session";
 export * from "./User";
+export * from "./Diet"
