@@ -3,7 +3,11 @@ import React, { useState } from "react";
 import { Meal } from "@/types"
 import { MealItem } from "./meal-item";
 
-export function MealsInput() {
+interface MealsInputProps {
+  onChange?: (meals: Partial<Meal>[]) => any
+}
+
+export function MealsInput(props: MealsInputProps) {
   const [meals, setMeals] = useState<Partial<Meal>[]>([])
 
   function onAddMeal() {

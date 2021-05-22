@@ -18,7 +18,9 @@ export function DietModal() {
 
   useEffect(() => {
     if (data) {
-      form.setFieldsValue(data);
+      form.setFieldsValue({
+        ...data,
+      });
     }
   }, [data]);
 
@@ -26,6 +28,8 @@ export function DietModal() {
     try {
       await form.validateFields();
       let values = form.getFieldsValue();
+
+      console.log({ onChangeValues: values })
   
       if (data)
         values = Object.assign(data, values);

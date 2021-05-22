@@ -1,16 +1,41 @@
-import React from "react";
-import { Input, Typography } from "antd";
+import React, { useEffect, useState } from "react";
+import { Form, Input } from "antd";
 import { TasteBuilderProps } from "./types";
 import { MealsInput } from "./meals-input";
+import { Meal } from "@/types";
 
 export function TasteBuilder(props: TasteBuilderProps) {
-  const { taste } = props;
+  const [notes, setNotes] = useState<string>("");
+  const [meals, setMeals] = useState<Partial<Meal>[]>([]);
+
+  const { taste = {} } = props;
+
+  useEffect(() => {
+    if (props.taste?.notes)
+      setNotes(props.taste.notes)
+  }, [props.taste]);
+
+  const handleOnChangeNotes = (notes: string) => {
+    taste.notes = notes;
+    setNotes(notes);
+    props.onChange(props.idx || 0, taste);
+  };
+
+  const handleOnMealsChange = (meals: Partial<Meal>[]) => {
+
+  };
 
   return (
-    <>
-      <label htmlFor="tasteNotes">Notas:</label>
-      <Input id="tasteNotes" title="Notas" placeholder="Notas sobre la muestra" />
+    <div>
+      <label>Notas:</label>
+      <Input
+        value={notes}
+        onChange={((e) => handleOnChangeNotes(e.target.value))}
+        id="tasteNotes"
+        title="Notas"
+        placeholder="Notas sobre la muestra" />
+      <label>Comidas:</label>
       <MealsInput />
-    </>
+    </div>
   );
 }
