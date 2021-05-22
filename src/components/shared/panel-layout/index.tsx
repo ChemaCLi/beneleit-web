@@ -3,6 +3,7 @@ import {
   DesktopOutlined,
   PieChartOutlined,
   UserOutlined,
+  AppleOutlined
 } from '@ant-design/icons';
 import { useState } from 'react';
 import { Link } from "react-router-dom";
@@ -38,6 +39,11 @@ export function PanelLayout(
             <Menu.Item key="plans" icon={<DesktopOutlined />}>
               <Link to="/plans">
                 Planes
+              </Link>
+            </Menu.Item>
+            <Menu.Item key="diets" icon={<AppleOutlined />}>
+              <Link to="/diets">
+                Dietas
               </Link>
             </Menu.Item>
             <SubMenu key="admin" icon={<UserOutlined />} title="Admin">
