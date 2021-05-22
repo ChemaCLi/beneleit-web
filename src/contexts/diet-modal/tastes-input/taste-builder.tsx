@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Form, Input } from "antd";
+import { Input } from "antd";
 import { TasteBuilderProps } from "./types";
 import { MealsInput } from "./meals-input";
 import { Meal } from "@/types";
@@ -13,6 +13,8 @@ export function TasteBuilder(props: TasteBuilderProps) {
   useEffect(() => {
     if (props.taste?.notes)
       setNotes(props.taste.notes)
+    if (props.taste?.meals)
+      setMeals(props.taste.meals)
   }, [props.taste]);
 
   const handleOnChangeNotes = (notes: string) => {

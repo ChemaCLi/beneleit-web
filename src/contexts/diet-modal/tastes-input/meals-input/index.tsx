@@ -1,5 +1,5 @@
 import { Button } from "antd";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Meal } from "@/types"
 import { MealItem } from "./meal-item";
 import { v4 as uuid } from "uuid"
@@ -10,9 +10,11 @@ interface MealsInputProps {
 }
 
 export function MealsInput(props: MealsInputProps) {
-  console.log({ value: props.value })
+  const [meals, setMeals] = useState<Partial<Meal>[]>([]);
 
-  const [meals, setMeals] = useState<Partial<Meal>[]>([])
+  useEffect(() => {
+    setMeals(props.value)
+  }, [props.value])
 
   function onAddMeal() {
     setMeals(meals => {
@@ -21,14 +23,27 @@ export function MealsInput(props: MealsInputProps) {
         uid: uuid(),
       })
 
+      if (props.onChange) props.onChange(updatedMeals)
+
       return updatedMeals;
     })
   }
 
   function onRemoveMeal(index: number) {
     setMeals(meals => {
-      return meals.filter((_meal, idx) => idx !== index);
+      const updatedMeals = meals.filter((_meal, idx) => idx !== index);
+
+      if (props.onChange) props.onChange(updatedMeals);
+      return updatedMeals;
     })
+  }
+
+  function onChangeMealItem(meal: Partial<Meal>, idx: number) {
+    const updatedMeals = props.value
+      ?.map((m, index) =>  index === idx ? meal : m)
+
+    setMeals(updatedMeals);
+    if (props.onChange) props.onChange(updatedMeals)
   }
 
   return (
@@ -37,6 +52,7 @@ export function MealsInput(props: MealsInputProps) {
         return (
           <div key={meal.uid}>
             <MealItem
+              onChange={onChangeMealItem}
               meal={meal}
               idx={idx}
               onRemoveMeal={onRemoveMeal} />

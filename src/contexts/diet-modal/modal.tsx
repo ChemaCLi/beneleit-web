@@ -29,8 +29,6 @@ export function DietModal() {
       await form.validateFields();
       let values = form.getFieldsValue();
 
-      console.log({ onChangeValues: values })
-  
       if (data)
         values = Object.assign(data, values);
   

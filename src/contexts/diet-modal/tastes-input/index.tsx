@@ -17,7 +17,6 @@ export function TastesInput(props: TastesInputProps) {
   }, [props.value])
 
   function updateTaste(index: number, taste: Partial<Taste>) {
-    console.log({ index, taste })
     setTastes(tastes => {
       const updatedTastes = Array.from(tastes);
       updatedTastes[index] = taste
