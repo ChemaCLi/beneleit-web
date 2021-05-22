@@ -1,8 +1,10 @@
-import { Button } from "antd";
+import { Button, Typography } from "antd";
 import React, { useState, useEffect } from "react";
 import { Meal } from "@/types"
 import { MealItem } from "./meal-item";
 import { v4 as uuid } from "uuid"
+import { Visibility } from "@/components/shared";
+import { PlusOutlined } from "@ant-design/icons";
 
 interface MealsInputProps {
   onChange?: (meals: Partial<Meal>[]) => any
@@ -59,8 +61,17 @@ export function MealsInput(props: MealsInputProps) {
           </div>
         );
       })}
+      <Visibility visible={meals.length === 0}>
+        <Typography.Text
+          type="secondary"
+          style={{ textAlign: "center", display: "block" }}>
+          Esta muestra no tiene comidas aún...
+        </Typography.Text>
+      </Visibility>
       <Button
-        style={{ marginTop: "1rem" }}
+        icon={<PlusOutlined />}
+        type="primary"
+        style={{ marginTop: "1rem", width: "100%" }}
         onClick={onAddMeal}>
         Agregar comida
       </Button>

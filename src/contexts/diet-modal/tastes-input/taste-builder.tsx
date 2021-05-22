@@ -31,13 +31,14 @@ export function TasteBuilder(props: TasteBuilderProps) {
 
   return (
     <div>
-      <label>Notas:</label>
+      <label htmlFor="tasteNotes">Notas:</label>
       <Input
-        value={notes}
-        onChange={((e) => handleOnChangeNotes(e.target.value))}
         id="tasteNotes"
         title="Notas"
-        placeholder="Notas sobre la muestra" />
+        placeholder="Notas sobre la muestra"
+        value={notes}
+        style={{ marginBottom: "1rem" }}
+        onChange={((e) => handleOnChangeNotes(e.target.value))}  />
       <label>Comidas:</label>
       <MealsInput
         value={meals}
