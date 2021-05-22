@@ -3,6 +3,7 @@ import React, { useContext, useEffect } from "react";
 import { Modal, Form, Input } from "antd";
 import { DietModalContext } from "@/contexts";
 import { Diet } from "@/types";
+import { TastesInput } from "./tastes-input";
 
 export function DietModal() {
   const {
@@ -57,6 +58,12 @@ export function DietModal() {
           name="kcal"
           label="Calorías">
           <Input placeholder="Calorías" />
+        </Form.Item>
+        <Form.Item
+          rules={[{ required: true }]}
+          name="tastes"
+          label="Muestras">
+          <TastesInput />
         </Form.Item>
       </Form>
     </Modal>
