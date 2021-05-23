@@ -1,3 +1,8 @@
+# How to deploy
+- First, install firebase-tool globally
+- Then, login to firebase with `firebase login`
+- Run `yarn run deploy`
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
