@@ -5,3 +5,4 @@ export * from "./searchbar";
 export * from "./section";
 export * from "./visibility";
 export * from "./composite-field";
+export * from "./table-toolbar";

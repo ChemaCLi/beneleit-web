@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Breadcrumb, Table, Tag, Space, Button, message, Modal } from "antd";
-import { PanelLayout, Section } from "@/components/shared";
-import { Extras } from "@/components/exercises";
+import { PanelLayout, Section, TableToolbar } from "@/components/shared";
 import { Exercise } from "@/types";
 import { useUpdateState } from "@/hooks";
 import * as services from "@/services";
@@ -77,14 +76,15 @@ export default function ExercisesPage() {
       <ExerciseModalProvider onRefetch={getExercises}>
         <ExerciseModalContext.Consumer>
           {({ openModal }) => (
-            <Section extra={<Extras onFilter={onFilter} />}>
+            <Section extra={<TableToolbar onAdd={openModal} onFilter={onFilter} />}>
               <Table
                 rowKey={exercise => exercise.id}
                 dataSource={state.exercises}
                 loading={state.loading}>
                 <Table.Column
                   dataIndex="name"
-                  title="Nombre" />
+                  title="Nombre"
+                  render={name => <div dangerouslySetInnerHTML={{ __html: name}} />} />
                 <Table.Column
                   dataIndex="type"
                   title="Tipo"

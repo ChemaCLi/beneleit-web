@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Breadcrumb, Table, Space, Button, message, Modal } from "antd";
-import { PanelLayout, Section } from "@/components/shared";
-import { Extras } from "@/components/exercises";
+import { PanelLayout, Section, TableToolbar } from "@/components/shared";
 import { Diet } from "@/types";
 import { useUpdateState } from "@/hooks";
 import * as services from "@/services";
@@ -76,7 +75,7 @@ export default function DietsPage() {
       <DietModalProvider onRefetch={getDiets}>
         <DietModalContext.Consumer>
           {({ openModal }) => (
-            <Section extra={<Extras onFilter={onFilter} />}>
+            <Section extra={<TableToolbar onFilter={onFilter} onAdd={openModal} />}>
               <Table
                 rowKey={diet => diet.id}
                 dataSource={state.diets}
