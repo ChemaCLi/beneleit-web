@@ -1,11 +1,11 @@
 import React, { useContext } from "react";
 import { Button, Space } from "antd";
-import { DietModalContext } from "@/contexts";
+import { ExerciseModalContext } from "@/contexts";
 import { Searchbar } from "@/components/shared";
 import { debounce } from "lodash";
 
 export function Extras({ onFilter }: { onFilter?: any }) {
-  const { openModal } = useContext(DietModalContext);
+  const { openModal } = useContext(ExerciseModalContext);
 
   const handleOnSearch = debounce((value: any) => {
     onFilter && onFilter(value);
