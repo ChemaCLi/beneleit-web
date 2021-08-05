@@ -51,8 +51,8 @@ export default function UsersPage() {
     Modal.confirm({
       icon: <WarningOutlined />,
       title: "Restablecer contraseña",
-      content: "Se enviará un correo con un link para restablecer la contraseña\
-        ¿Deseas enviarlo?",
+      content: `Se enviará un correo con un link para restablecer la contraseña
+        ¿Deseas enviarlo?`,
       okText: "Enviar correo",
       cancelText: "Cancelar",
       onOk: () => resetPassword(email)

@@ -9,8 +9,8 @@ export default function SettingsPage() {
     Modal.confirm({
       icon: <WarningOutlined />,
       title: "Re-indexar ejercicios",
-      content: "Esta operación tiene un costo por cada registro actualizado. \
-        No abuses de esta opción y evita costos elevados.",
+      content: `Esta operación tiene un costo por cada registro actualizado.
+        No abuses de esta opción y evita costos elevados.`,
       okText: "Re-indexar",
       cancelText: "Cancelar",
       onOk: async () => await exercises.reindexSearch()
