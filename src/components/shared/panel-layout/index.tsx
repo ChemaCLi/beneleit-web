@@ -28,6 +28,7 @@ export function PanelLayout(
         <Sider collapsible collapsed={collapsed} onCollapse={onCollapse}>
           <div className="logo" />
           <Menu
+            defaultOpenKeys={selectedKeys}
             theme="dark"
             selectedKeys={selectedKeys}
             mode="inline">
@@ -47,8 +48,16 @@ export function PanelLayout(
               </Link>
             </Menu.Item>
             <SubMenu key="admin" icon={<UserOutlined />} title="Admin">
-              <Menu.Item key="configs">Configuraciones</Menu.Item>
-              <Menu.Item key="users">Usuarios</Menu.Item>
+              <Menu.Item key="settings">
+                <Link to="/settings">
+                  Configuraciones
+                </Link>
+              </Menu.Item>
+              <Menu.Item key="users">
+                <Link to="/users">
+                  Usuarios
+                </Link>
+              </Menu.Item>
             </SubMenu>
           </Menu>
         </Sider>
