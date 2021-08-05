@@ -1,7 +1,7 @@
 import { Exercise } from "@/types";
 import { firestore } from "@/services";
 import { purgeValues } from "@/utils";
-import algoliasearch from "algoliasearch/lite";
+import algoliasearch from "algoliasearch";
 
 const APPLICATION_ID = 'VTQ337YGRY'
 const SEARCH_API_KEY = '5325b44397b7168904ca6398fd79d0f0'
@@ -9,6 +9,14 @@ const ALGOLIA_INDEX = 'beneleit_training_web'
 
 const client = algoliasearch(APPLICATION_ID, SEARCH_API_KEY)
 const index = client.initIndex(ALGOLIA_INDEX)
+
+export async function reindexSearch() {
+  const exercises = await getAll();
+  const indexableExercises = exercises
+    .map(e => ({ objectID: e.id, ...e }))
+
+  await index.saveObjects(indexableExercises);
+}
 
 export async function upsert(exercise: Partial<Exercise>) {
   exercise = purgeValues(exercise);
@@ -38,7 +46,6 @@ export async function getAll(filterString?: string) {
         _highlightResult
       } = hit as any
 
-      debugger
       const { name: { value: name } } = _highlightResult as any
 
       return { id, name, type, gender, thumbnailUrl };
