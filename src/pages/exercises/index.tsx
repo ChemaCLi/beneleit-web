@@ -57,7 +57,7 @@ export default function ExercisesPage() {
   const onDeleteExercise = async (id: string) => {
     Modal.confirm({
       icon: <WarningOutlined />,
-      title: "Eliminad ejercicio",
+      title: "Eliminar ejercicio",
       content: "¿Deseas eliminar el ejercicio seleccionado?",
       okText: "Eliminar ejercicio",
       cancelText: "Cancelar",
