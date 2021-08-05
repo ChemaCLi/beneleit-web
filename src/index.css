@@ -26,3 +26,14 @@ code {
   box-shadow: 5px 5px 15px 5px rgba(0, 0, 0, .1);
   transition: all .1s;
 }
+
+.hoverableListItem {
+  box-shadow: 1px 1px 5px 1px rgba(0, 0, 0, .1);
+  transition: all .1s;
+}
+
+.hoverableListItem:hover {
+  cursor: pointer;
+  box-shadow: 5px 5px 15px 5px rgba(0, 0, 0, .1);
+  transition: all .1s;
+}
