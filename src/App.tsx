@@ -10,6 +10,8 @@ import PlansPage from "@/pages/plans";
 import NewPlanPage from "@/pages/plans/new";
 import PlanDetailsPage from "@/pages/plans/details";
 import DietsPage from "@/pages/diets";
+import UsersPage from '@/pages/admin/users';
+import SettingsPage from '@/pages/admin/settings'
 
 function App() {
   return (
@@ -32,6 +34,12 @@ function App() {
         </Route>
         <Route exact path="/diets">
           <DietsPage />
+        </Route>
+        <Route exact path="/users">
+          <UsersPage />
+        </Route>
+        <Route exact path="/settings">
+          <SettingsPage />
         </Route>
       </Switch>
     </BrowserRouter>
