@@ -17,7 +17,7 @@
     "algoliasearch": "^4.10.3",
     "antd": "^4.11.2",
     "firebase": "^8.6.2",
-    "lodash": "^4.17.20",
+    "lodash": "^4.17.23",
     "moment": "^2.29.1",
     "react": "^17.0.1",
     "react-dom": "^17.0.1",
